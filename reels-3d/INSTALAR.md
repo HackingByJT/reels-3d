@@ -9,10 +9,10 @@
    - **Configuración → Capacidades → Skills → Subir skill**
    - **Personalizar (Customize) → Skills → + → Subir una skill**
    - **Plugins → Agregar → Subir plugin**
-5. Elige `reels-3d.zip` y déjala encendida.
+5. Elige `reels-3d.zip` y déjala encendida. Si ya tenías una versión anterior, bórrala primero o reemplázala con esta.
 6. Abre un chat nuevo y escribe tu idea: *"Hazme un reel de por qué los gatos amasan"*.
 
-La primera vez te pregunta el nombre de tu canal, tu acento y si quieres voz de hombre o de mujer, e instala lo que necesita (2 a 5 minutos).
+La primera vez te pregunta el nombre de tu canal, tu acento, si quieres voz de hombre o de mujer y si prefieres 3D o 2D, e instala lo que necesita (2 a 5 minutos).
 
 **Para que recuerde tu configuración**: en claude.ai cada chat empieza con una computadora limpia. Por eso, tras tu primer video, Claude te da un `reels-3d.zip` con tu voz y tu canal adentro. Súbelo en lugar del original y no vuelve a preguntar. Lo que se instala sí se repite en cada chat nuevo.
 
@@ -24,7 +24,7 @@ Los nombres de los botones pueden variar un poco según tu versión de Claude. T
 unzip reels-3d.zip -d ~/.claude/skills/
 ```
 
-Abre Claude Code y pide tu video. Aquí la instalación y tu configuración se quedan guardadas en `~/.reels-3d`. Necesita Node 18+, Python 3.9+ y, si no los tienes, instala ffmpeg y un navegador por su cuenta. En Windows, usa WSL o Git Bash.
+Abre Claude Code y pide tu video. Aquí la instalación y tu configuración se quedan guardadas en `~/.reels-3d`. Necesita Node 18+, Python 3.9+ y, si no los tienes, instala ffmpeg y un navegador por su cuenta. En Windows no hace falta bash: Claude usa `python scripts\reel.py`.
 
 ## En Codex
 
@@ -56,11 +56,17 @@ Para que investigue con fuentes, Codex necesita tener activa la búsqueda web. T
 ## Qué puedes pedirle
 
 - *"Hazme un reel de por qué bostezamos cuando otro bosteza, con acento mexicano"*
+- *"Hazme un reel en 2D de cuánto tarda un bateador en reaccionar"*
+- *"Hazlo largo, de 2 minutos, contando la historia completa"*
+- *"Hazlo en 2D y usa estas fotos"* (adjúntalas en el mismo mensaje)
+- *"Desde ahora todos mis videos en 2D"*
 - *"Enséñame el storyboard antes de hacerlo"*
 - *"Cambia la voz a mujer y hazla más rápida"*
 - *"En la escena 4 pon una jeepeta en vez de un carro"*
 - *"Quiero usar mi propia voz"*
 
 ## Antes de publicar
+
+Si usas fotos o clips que no son tuyos (una transmisión, una agencia, una película), pueden tener dueño y la plataforma puede bloquear el video.
 
 Escucha el video una vez completo. Las voces automáticas a veces tropiezan con nombres y palabras de barrio, y Claude no puede oírlas. Revisa también las fuentes que te entrega.

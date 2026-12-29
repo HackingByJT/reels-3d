@@ -14,6 +14,18 @@ const ICONOS = {
   corazon: (x) => { x.moveTo(0, 8); x.bezierCurveTo(-16, -3, -6, -13, 0, -4); x.bezierCurveTo(6, -13, 16, -3, 0, 8); },
 };
 
+/** Cifra o palabra gigante con relleno dorado, filo de color y borde blanco. Centrada en 0,0 */
+export function pintaCifra(x, txt, tam = 300, { colores = ['#fff0a8', '#ffc62e', '#f28a16'], filo = '#c81f36', borde = '#fff', max = 980 } = {}) {
+  x.save(); x.font = F(900, tam); const k = Math.min(1, max / x.measureText(txt).width); x.scale(k, k); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  if (borde) { x.strokeStyle = borde; x.lineWidth = tam * 0.2; x.strokeText(txt, 0, 0); }
+  x.strokeStyle = filo; x.lineWidth = tam * 0.115; x.strokeText(txt, 0, tam * 0.014); x.strokeText(txt, 0, 0);
+  const g = x.createLinearGradient(0, -tam * 0.38, 0, tam * 0.38); colores.forEach((c, i) => { const n = colores.length; g.addColorStop(i / n, c); g.addColorStop((i + 0.86) / n, c); }); x.fillStyle = g; x.fillText(txt, 0, 0); x.restore();
+}
+/** Placa oscura con filo claro. Centrada en 0,0 */
+export function pintaPlaca(x, txt, tam = 64, { fondo = '#15224a', color = '#fff', filo = '#ffd98a' } = {}) {
+  x.font = F(900, tam); const w = x.measureText(txt).width + tam * 1.0, h = tam * 1.62; caja(x, -w / 2, -h / 2, w, h, tam * 0.3); x.fillStyle = fondo; x.fill(); x.strokeStyle = filo; x.lineWidth = tam * 0.075; x.stroke(); x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 0, tam * 0.05);
+}
+
 /** Crea el pincel de UI para un contexto 2D ya posicionado en 1080×1920 */
 export function crearUI(x) {
   const conAlfa = (a, f) => { if (a <= 0.003) return; x.save(); x.globalAlpha *= limita(a); f(); x.restore(); };
@@ -31,6 +43,17 @@ export function crearUI(x) {
         x.strokeStyle = P.tinta; x.lineWidth = tam * 0.2; x.strokeText(txt, 0, tam * 0.05); x.strokeText(txt, 0, 0);
         x.fillStyle = color; x.fillText(txt, 0, 0);
       });
+    },
+
+    /** Cifra gigante dorada que cae en su sitio. op:{x, y, tam, colores:[...], filo, giro} */
+    cifra(txt, { t, desde = 0, hasta = 1e9, y = 1000, x: cx = W / 2, tam = 330, giro = 0, colores, filo, borde, max } = {}) {
+      if (t < desde) return; const q = suave(t, desde, desde + 0.18), z = 1 + (1 - q) * 1.1 + golpe(t, desde + 0.18, 0.3) * 0.07;
+      conAlfa(q * (1 - suave(t, hasta - 0.2, hasta)), () => { x.translate(cx, y); x.rotate(giro); x.scale(z, z); pintaCifra(x, String(txt), tam, { colores, filo, borde, max }); });
+    },
+
+    /** Placa oscura con filo dorado: "48 AÑOS" */
+    placa(txt, { t, desde = 0, hasta = 1e9, y = 1500, x: cx = W / 2, tam = 66, giro = 0, fondo, color, filo } = {}) {
+      const k = rebote(t, desde, 0.4); conAlfa(limita(k * 2) * (1 - suave(t, hasta - 0.2, hasta)), () => { x.translate(cx, y); x.rotate(giro); x.scale(k, k); pintaPlaca(x, txt, tam, { fondo, color, filo }); });
     },
 
     /** Pastilla con icono. icono: check|x|mas|flecha|alerta|reloj|corazon */

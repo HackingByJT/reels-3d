@@ -1,6 +1,7 @@
 // Página que Chromium abre: carga el proyecto y expone window.cuadro(n) → JPEG en base64.
 import { THREE, sembrar, limita, mezcla, suave, onda, golpe, G, pieza, sombra, azar } from './nucleo.js';
 import { crearUI, agrupar, subtitulos, marca, cierre, W, H } from './ui.js';
+import { Escena2D, buscaPalabra, pendientes, clips } from './dos.js';
 
 const CIELOS = {
   noche: ['#0c0823', '#1b1450', '#35206b'], azulnoche: ['#070d24', '#0d1a3d', '#14264f'], dia: ['#3f8fe0', '#7cc0f2', '#d3ecf7'],
@@ -46,11 +47,7 @@ class Escena {
   /** Piso plano. y=altura */
   piso(color = '#2a2344', y = 0, tam = 160) { const m = pieza(G.plano(tam, tam), color, { linea: 0, rot: [-Math.PI / 2, 0, 0], pos: [0, y, 0] }); m.material = m.material.clone(); m.material.depthWrite = false; m.renderOrder = -5; this.scene.add(m); return m; }
   /** Segundo (local a la escena) en que se dice la palabra. n = número de aparición */
-  cuando(palabra, n = 1) {
-    const N = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%]/g, ''); let k = 0;
-    for (const w of this.d.palabras) if (N(w.p) === N(palabra) && ++k === n) return w.ini - this.d.ini;
-    throw new Error(`Escena '${this.d.id}': no se dice '${palabra}' (aparición ${n}). Palabras: ${this.d.palabras.map((w) => w.p).join(' ')}`);
-  }
+  cuando(palabra, n = 1) { return buscaPalabra(this.d, palabra, n); }
   /** Coloca la cámara: posición y punto al que mira */
   mira(pos, a, fov) { this.cam.position.set(...pos); this._mira.set(...a); if (fov) this.cam.fov = fov; }
   /** Calcula la cámara para que `ancho` metros llenen la pantalla con `centro` en medio (se ven ancho×1.78 de alto).
@@ -85,7 +82,7 @@ class Escena {
 function asegurar(i) {
   const d = L.escenas[i]; if (escenas[i]) return escenas[i];
   const f = modulo.default[d.id]; if (!f) throw new Error(`escenas.js no tiene la escena '${d.id}'`);
-  sembrar(d.id); const e = new Escena(d); e.act = f(e); if (typeof e.act !== 'function') throw new Error(`La escena '${d.id}' debe devolver una función (t, ui) => {...}`);
+  sembrar(d.id); const e = L.estilo === '2d' ? new Escena2D(d) : new Escena(d); e.act = f(e); if (typeof e.act !== 'function') throw new Error(`La escena '${d.id}' debe devolver una función (t, ui) => {...}`);
   return (escenas[i] = e);
 }
 let vin; function vineta() { if (!vin) { vin = document.createElement('canvas'); vin.width = W / 4; vin.height = H / 4; const c = vin.getContext('2d'), g = c.createRadialGradient(W / 8, H / 8, H / 12, W / 8, H / 8, H / 6.4); g.addColorStop(0, 'rgba(5,2,16,0)'); g.addColorStop(1, 'rgba(5,2,16,.5)'); c.fillStyle = g; c.fillRect(0, 0, W, H); } x.drawImage(vin, 0, 0, W, H); }
@@ -94,9 +91,12 @@ window.preparar = async (op = {}) => {
   hoja = op.escala ?? 1;
   [L, cfg] = await Promise.all(['/proyecto/build/linea_tiempo.json', '/config.json'].map((u) => fetch(u).then((r) => r.json())));
   await Promise.all([500, 800, 900].map((p) => document.fonts.load(`${p} 40px Figtree`, 'añ¿')));
+  Object.assign(clips, L.clips || {});
   modulo = await import('/proyecto/escenas.js');
-  R = new THREE.WebGLRenderer({ canvas: canvasGL, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  R.setPixelRatio(1); R.setSize(W * hoja, H * hoja, false); R.outputColorSpace = THREE.SRGBColorSpace;
+  if (L.estilo !== '2d') {
+    R = new THREE.WebGLRenderer({ canvas: canvasGL, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    R.setPixelRatio(1); R.setSize(W * hoja, H * hoja, false); R.outputColorSpace = THREE.SRGBColorSpace;
+  }
   lineas = L.escenas.flatMap((e) => agrupar(e.palabras));
   return { dur: L.dur, escenas: L.escenas.map((e) => ({ id: e.id, ini: e.ini, fin: e.fin })) };
 };
@@ -117,5 +117,6 @@ window.dibujar = (T) => {
   if (T < L.finVoz + 0.4) { subtitulos(x, lineas, T, cfg.subtitulos); marca(x, cfg.canal, T); }
   if (L.cierre && T > L.cierre.ini) cierre(x, cfg.canal, cfg.frase_cierre || 'Sígueme para más', T - L.cierre.ini, suave(T, L.cierre.ini, L.cierre.ini + 0.3));
 };
-window.cuadro = (T, cal = 0.93) => { window.dibujar(T); return lienzo.toDataURL('image/jpeg', cal).slice(23); };
+// fotos, clips y mapas se piden al dibujar: si algo faltaba, espera y repite el cuadro
+window.cuadro = async (T, cal = 0.93) => { window.dibujar(T); for (let i = 0; pendientes.size && i < 6; i++) { await Promise.all([...pendientes]); window.dibujar(T); } return lienzo.toDataURL('image/jpeg', cal).slice(23); };
 window.lista = true;

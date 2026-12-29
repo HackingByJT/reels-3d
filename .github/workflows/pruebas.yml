@@ -1,0 +1,47 @@
+name: pruebas
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Instalar como lo haría una persona
+        run: python reels-3d/scripts/reel.py preparar
+      - name: Encontrar Claude Code y Codex
+        run: node web/pruebas/programas.mjs
+      - name: Hacer un video desde la web
+        run: node web/pruebas/completa.mjs
+      - name: Python demasiado nuevo, sin voz de respaldo
+        if: runner.os == 'Windows'
+        run: |
+          py -3 --version
+          py -3 reels-3d/scripts/reel.py preparar
+      - name: Abrir con doble clic en Iniciar.bat
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          SIN_ABRIR: '1'
+        run: |
+          Start-Process cmd -ArgumentList '/c', 'Iniciar.bat' -RedirectStandardOutput salida.txt -RedirectStandardError error.txt
+          $r = $null
+          foreach ($i in 1..90) { try { $r = Invoke-RestMethod http://localhost:3210/api/estado; if ($r.taller.listo -or $r.taller.error) { break } } catch {}; Start-Sleep 2 }
+          Get-Content salida.txt, error.txt
+          if (-not $r.taller.listo) { throw "No abrió: $($r.taller.error)" }
+          $p = Invoke-WebRequest http://localhost:3210/ -UseBasicParsing
+          if ($p.Content -notmatch 'reels-3d') { throw 'La página no carga' }
+          Write-Host 'TODO BIEN'

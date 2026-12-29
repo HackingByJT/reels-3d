@@ -1,0 +1,29 @@
+{
+  "titulo": "Bola de 100 millas",
+  "estilo": "2d",
+  "duracion": "corto",
+  "musica": "no",
+  "voz": { "id": "es-DO-EmilioNeural", "acento": "dominicano" },
+  "escenas": [
+    { "id": "gancho", "texto": "¿Tú le darías a una bola de 100 millas? Ni la ves llegar.", "visual": "El pitcher de espaldas lanza; el bateador se queda tieso y la bola pasa prendida en fuego.", "resaltar": ["100 millas"], "sfx": [["publico", 0, 0.7], ["pasa", "Ni", 0.8], ["golpe", "llegar"]] },
+    { "id": "tiempo", "texto": "Desde que sale de la mano hasta el home, pasan menos de 4 décimas de segundo.", "visual": "La bola viaja del montículo al home mientras corre un cronómetro.", "resaltar": ["4 décimas"], "transicion": "corte", "sfx": [["whoosh", "sale"], ["ding", "décimas"]] },
+    { "id": "pestaneo", "texto": "Y para decidir si le tiras, te quedan como 2 pestañeos.", "visual": "Primer plano de la cara del bateador: pestañea dos veces y ya es strike.", "resaltar": ["2 pestañeos"], "transicion": "corte", "sfx": [["pop", "2"], ["pop", "pestañeos"]] },
+    { "id": "swing", "texto": "Porque solo mover el bate se come unas 16 centésimas.", "visual": "Muchacho practicando el swing en el barrio con un cronómetro que se come una galleta de tiempo.", "resaltar": ["16 centésimas"], "transicion": "barrido", "sfx": [["whoosh", "mover"], ["ding", "16"]] },
+    { "id": "cerebro", "texto": "Y el cerebro llega tarde: tarda una décima en entender lo que el ojo vio.", "visual": "Un cerebro dormido en una cama; el ojo le toca la puerta.", "resaltar": ["llega tarde"], "transicion": "barrido", "sfx": [["puerta", "cerebro", 0.6], ["tic", "décima"]] },
+    { "id": "desfase", "texto": "Cuando tú la ves ahí, la bola ya va casi 15 pies más adelante.", "visual": "La bola fantasma donde la ves, y la real mucho más adelante, con una regla entre las dos.", "resaltar": ["15 pies"], "transicion": "corte", "sfx": [["whoosh", "ya"], ["sello", "15"]] },
+    { "id": "ojos", "texto": "Y en los últimos 10 pies va tan rápido, que el ojo no puede seguirla.", "visual": "Dos ojos gigantes siguen la bola hasta que se marean.", "resaltar": ["10 pies"], "transicion": "corte", "sfx": [["pasa", "rápido"], ["error", "no"]] },
+    { "id": "quiebre", "texto": "Entonces, ¿cómo le dan? ¡Adivinando!", "visual": "El bateador vestido de adivino con una bola de cristal que es una pelota.", "resaltar": ["Adivinando"], "transicion": "barrido", "sfx": [["subida", 0, 0.7], ["brillo", "Adivinando"]] },
+    { "id": "calculo", "texto": "El cerebro no espera la bola: calcula dónde va a estar, y los ojos brincan a ese punto antes.", "visual": "Pizarra con la curva de la bola; una equis marca el lugar donde va a llegar.", "resaltar": ["dónde va a estar"], "transicion": "barrido", "sfx": [["teclado", "calcula"], ["pop", "brincan"]] },
+    { "id": "estudio", "texto": "En California miraron el cerebro de 6 personas y encontraron la zona que hace esa cuenta.", "visual": "Laboratorio: una doctora señala un cerebro con una zona encendida.", "resaltar": ["6 personas"], "transicion": "barrido", "sfx": [["ding", "encontraron"]] },
+    { "id": "remate", "texto": "Batear no es tener buen ojo. Es ver el futuro por un chin.", "visual": "Contacto: jonrón, fuegos artificiales y el estadio de pie.", "resaltar": ["futuro"], "transicion": "corte", "sfx": [["bate", "futuro", 1], ["publico", "futuro", 1.4]] },
+    { "id": "comparte", "texto": "Mándaselo al pana que se poncha en el softball, y le echa la culpa al bate.", "visual": "En el play del barrio, un pana ponchado regaña al bate, que lo mira triste.", "resaltar": ["bate"], "transicion": "barrido", "sfx": [["notifica", 0], ["error", "poncha", 0.8]] }
+  ],
+  "caption": "Batear es ver el futuro por un chin ⚾🧠\n¿A cuántas millas te ponchan a ti?",
+  "hashtags": ["beisbol", "ciencia", "sabiasque", "curiosidades", "republicadominicana"],
+  "fuentes": [
+    { "dato": "Una bola de 100 mph llega al home en menos de 4 décimas de segundo; decidir toma lo que duran unos dos pestañeos", "url": "https://www.omnicalculator.com/insights/sports/a-hitter-gets-about-two-blinks-to-decide-on-a-100-mph-fastball" },
+    { "dato": "Mover el bate toma de 140 a 160 milésimas de segundo (Schmidt y Lee, Human Kinetics)", "url": "https://us.humankinetics.com/blogs/excerpt/applying-the-principles-baseball-batting" },
+    { "dato": "El cerebro tarda una décima de segundo en procesar lo que ve y predice dónde estará el objeto; estudio con 6 voluntarios en Berkeley, 2013. A 100 mph, una décima son unos 14.7 pies (cálculo propio)", "url": "https://www.sciencedaily.com/releases/2013/05/130508123017.htm" },
+    { "dato": "En los últimos 10 pies el ojo no puede seguir la bola, y los ojos saltan antes al punto de contacto", "url": "https://sabr.org/journal/article/do-baseball-batters-keep-their-eye-on-the-ball/" }
+  ]
+}

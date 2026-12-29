@@ -48,8 +48,18 @@ def _error(): t = T(0.42); return np.tanh(2 * seno(np.where(t < .19, 220, 165), 
 def _teclado(): o = np.zeros(int(1.0 * SR)); s = _tic(); [o.__setitem__(slice(i, i + len(s)), o[i:i + len(s)] + s * rng.uniform(.5, 1)) for i in (int((k * .085 + rng.uniform(0, .03)) * SR) for k in range(10))]; return o
 def _lluvia(d=3.0): t = T(d); return banda(ruido(len(t)), 700, 7000) * np.minimum(1, t / .4) * np.minimum(1, (d - t) / .6)
 def _viento(d=2.2): t = T(d); return barrido(ruido(len(t)), 260, 520, .5) * np.sin(np.pi * t / d)
+def _bate():
+    t = T(0.45); return banda(ruido(len(t)), 900, 6500) * env(t, .0004, .009) * 1.3 + sum(seno(f, t) * env(t, .0005, d) * g for f, d, g in ((1180, .03, .9), (2350, .018, .5), (430, .05, .5)))
+def _publico(d=3.2):
+    t = T(d); r = lambda lo, hi: banda(ruido(len(t)), lo, hi); v = 1 + .22 * np.sin(t * 2.3) + .12 * np.sin(t * 7.1); return (r(350, 1100) + r(1000, 2600) * .6 + r(2600, 5200) * .22) * v * np.minimum(1, t / .35) * np.minimum(1, (d - t) / 1.1)
+def _aplausos(d=2.4):
+    o = np.zeros(int(d * SR)); k = int(.03 * SR); u = np.arange(k) / SR
+    for _ in range(420): i = int(rng.uniform(0, len(o) - k)); o[i:i + k] += banda(ruido(k), rng.uniform(700, 1300), rng.uniform(2200, 4200)) * np.exp(-u / .006) * rng.uniform(.3, 1)
+    t = T(d); return o * np.minimum(1, t / .2) * np.minimum(1, (d - t) / .9)
+def _silbato(): t = T(0.55); return (seno(2850 + 130 * np.sign(np.sin(t * 230)), t) + banda(ruido(len(t)), 2200, 4200) * .3) * np.minimum(1, t / .02) * np.minimum(1, (0.55 - t) / .06)
+def _flash(): t = T(0.3); return banda(ruido(len(t)), 2500, 9000) * env(t, .0005, .012) + np.where(t > .07, banda(ruido(len(t)), 1500, 6000) * np.exp(-np.maximum(0, t - .07) / .02), 0) * .7
 # nombre: (función, volumen de base respecto a la voz)
-SFX = dict(whoosh=(_whoosh, .30), pop=(_pop, .34), ding=(_ding, .26), golpe=(_golpe, .6), sello=(_sello, .55), tic=(_tic, .3), conteo=(_conteo, .22), brillo=(_brillo, .2), subida=(_subida, .25), motor=(_motor, .28), pasa=(_pasa, .34), bocina=(_bocina, .2), freno=(_freno, .2), ladrido=(_ladrido, .32), loro=(_loro, .22), vibra=(_vibra, .3), notifica=(_notifica, .28), pasos=(_pasos, .4), puerta=(_puerta, .25), latido=(_latido, .6), error=(_error, .18), teclado=(_teclado, .25), lluvia=(_lluvia, .12), viento=(_viento, .2))
+SFX = dict(bate=(_bate, .5), publico=(_publico, .2), aplausos=(_aplausos, .22), silbato=(_silbato, .16), flash=(_flash, .3), whoosh=(_whoosh, .30), pop=(_pop, .34), ding=(_ding, .26), golpe=(_golpe, .6), sello=(_sello, .55), tic=(_tic, .3), conteo=(_conteo, .22), brillo=(_brillo, .2), subida=(_subida, .25), motor=(_motor, .28), pasa=(_pasa, .34), bocina=(_bocina, .2), freno=(_freno, .2), ladrido=(_ladrido, .32), loro=(_loro, .22), vibra=(_vibra, .3), notifica=(_notifica, .28), pasos=(_pasos, .4), puerta=(_puerta, .25), latido=(_latido, .6), error=(_error, .18), teclado=(_teclado, .25), lluvia=(_lluvia, .12), viento=(_viento, .2))
 _c = {}
 def sonido(n):
     if n not in _c: a = SFX[n][0](); _c[n] = a / (np.abs(a).max() or 1) * SFX[n][1]

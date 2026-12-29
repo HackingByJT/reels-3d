@@ -63,6 +63,10 @@ def edge(texto, v):
         except Exception as e:
             if i == 2: raise SinVoz(f"edge: {type(e).__name__}: {str(e)[:160]}")
     f = HOGAR / f"tmp{os.getpid()}.mp3"; f.write_bytes(b); a = decodifica(f); f.unlink(); return a, m
+def muestra(voz, salida):
+    try: a, _ = edge("¿Sabías que tu perro no odia los motores? Te lo explico en un minuto.", {"id": voz})
+    except SinVoz as e: print(f"ERROR: {e}"); sys.exit(1)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "64k", str(salida)], input=a.tobytes(), check=True)
 INCLUIDA = "es_MX-ald-medium"  # viene en la skill: siempre hay voz, aunque la red esté cerrada
 def baja_piper(n):
     if n == INCLUIDA: return Path(__file__).resolve().parent.parent / "voces" / f"{n}.onnx"
@@ -80,7 +84,9 @@ def baja_piper(n):
 _pip = {}
 def piper(texto, v):
     try: from piper_tts import PiperVoice, SynthesisConfig
-    except ImportError: from piper import PiperVoice, SynthesisConfig
+    except ImportError:
+        try: from piper import PiperVoice, SynthesisConfig
+        except ImportError: raise SinVoz("piper: la voz de respaldo no está instalada para esta versión de Python")
     n = v.get("piper") or (v["id"] if "_" in v["id"] else ACENTOS.get(v.get("acento"), ACENTOS["neutro"])[2])
     if n not in _pip: _pip[n] = PiperVoice.load(str(baja_piper(n)))
     pv = _pip[n]; ch = list(pv.synthesize(texto, SynthesisConfig(length_scale=1 / (1 + v.get("velocidad", 8) / 100)))); f = HOGAR / f"tmp{os.getpid()}.f32"
@@ -94,7 +100,7 @@ def propia(archivo, escenas):
     """Una sola grabación de todo el guion: se transcribe para saber cuándo se dice cada palabra."""
     try: from faster_whisper import WhisperModel
     except ImportError:
-        print("  instalando transcriptor (una sola vez)..."); subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", str(HOGAR / "py"), "faster-whisper"], check=True); from faster_whisper import WhisperModel
+        print("  instalando transcriptor (una sola vez)..."); subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", str(HOGAR / "py{}.{}".format(*sys.version_info)), "faster-whisper"], check=True); from faster_whisper import WhisperModel
     a, _ = recorta(decodifica(archivo)); a16 = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "16000", "-f", "f32le", "-"], input=a.tobytes(), capture_output=True, check=True).stdout, np.float32)
     ws = [e["texto"].split() for e in escenas]; seg, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a16, language="es", word_timestamps=True, initial_prompt=" ".join(sum(ws, []))[:800])
     m = [(w.word.strip(), w.start, w.end) for s in seg for w in s.words]; pal = alinear(sum(ws, []), m); parecido = difflib.SequenceMatcher(None, "".join(map(norma, sum(ws, []))), "".join(norma(x[0]) for x in m), autojunk=False).ratio()
@@ -102,7 +108,7 @@ def propia(archivo, escenas):
     return a, pal, [len(w) for w in ws]
 
 def generar(proy, reel, cfg, motor=None):
-    v = {**cfg["voz"], **(reel.get("voz") or {}), "acento": cfg.get("acento")}; motor = motor or v.get("motor", "edge"); b = proy / "build"; (b / "voz").mkdir(parents=True, exist_ok=True); L, pista, t, usado = [], [], 0.12, motor
+    v = {"acento": cfg.get("acento"), **cfg["voz"], **(reel.get("voz") or {})}; motor = motor or v.get("motor", "edge"); b = proy / "build"; (b / "voz").mkdir(parents=True, exist_ok=True); L, pista, t, usado = [], [], 0.12, motor
     E = reel["escenas"]; res = lambda e: {norma(x) for r in e.get("resaltar", []) for x in r.split()}
     if motor == "propia":
         arch = next((p for p in [proy / v.get("archivo", "voz.mp3"), *proy.glob("voz.*")] if p.exists() and p.suffix != ".json"), None)
@@ -139,10 +145,12 @@ def generar(proy, reel, cfg, motor=None):
         e["ini"], e["fin"] = round(e["ini"], 3), round(e["fin"], 3)
         for w in e["palabras"]: w["ini"], w["fin"] = round(w["ini"], 3), round(w["fin"], 3)
     if cierre: L[-1]["fin"] = round(finvoz + 0.3, 3)
-    linea = dict(dur=round(dur, 3), finVoz=round(finvoz, 3), cierre=cierre, motor=usado, voz=v["id"], escenas=L); (b / "linea_tiempo.json").write_text(json.dumps(linea, ensure_ascii=False, indent=1)); audio.astype(np.float32).tofile(b / "voz.f32"); return linea
+    linea = dict(estilo=reel.get("estilo", "3d"), dur=round(dur, 3), finVoz=round(finvoz, 3), cierre=cierre, motor=usado, voz=v["id"], escenas=L); (b / "linea_tiempo.json").write_text(json.dumps(linea, ensure_ascii=False, indent=1), "utf-8"); audio.astype(np.float32).tofile(b / "voz.f32"); return linea
 
 if __name__ == "__main__" and "--probar" in sys.argv:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try: edge("Hola", {"id": "es-DO-EmilioNeural"}); print("  ✔ voces con acento (dominicano, mexicano, colombiano...)")
     except SinVoz as e:
         print(f"  ! voces con acento no disponibles en esta red ({str(e)[:110]})")
-        print("  ✔ se usará la voz de respaldo incluida (hombre, México). Para tener acentos: referencias/voces.md")
+        try: import piper as _; print("  ✔ se usará la voz de respaldo incluida (hombre, México). Para tener acentos: referencias/voces.md")
+        except ImportError: print("  ! tampoco hay voz de respaldo: revisa tu internet")
