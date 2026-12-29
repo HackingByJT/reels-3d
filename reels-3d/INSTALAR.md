@@ -26,6 +26,33 @@ unzip reels-3d.zip -d ~/.claude/skills/
 
 Abre Claude Code y pide tu video. Aquí la instalación y tu configuración se quedan guardadas en `~/.reels-3d`. Necesita Node 18+, Python 3.9+ y, si no los tienes, instala ffmpeg y un navegador por su cuenta. En Windows, usa WSL o Git Bash.
 
+## En Codex
+
+La skill también funciona en Codex, en tu computadora.
+
+1. Descomprime el zip en la carpeta de skills y crea la carpeta de herramientas:
+
+   ```bash
+   mkdir -p ~/.agents/skills ~/.reels-3d
+   unzip reels-3d.zip -d ~/.agents/skills/
+   ```
+
+2. Codex bloquea internet y solo deja escribir en tu proyecto. La skill necesita internet para instalarse y para las voces, así que abre `~/.codex/config.toml` y agrega esto, con tu ruta (en Mac empieza con `/Users/`, en Linux con `/home/`):
+
+   ```toml
+   sandbox_mode = "workspace-write"
+
+   [sandbox_workspace_write]
+   network_access = true
+   writable_roots = ["/Users/TU_USUARIO/.reels-3d"]
+   ```
+
+   Si alguna de esas líneas ya está en tu archivo, cámbiala en vez de repetirla. `sandbox_mode` va arriba, antes de cualquier línea entre corchetes. Esto le da internet a Codex en todos tus proyectos. Si prefieres no hacerlo, déjalo como está y aprueba el permiso cuando Codex lo pida.
+
+3. Cierra y abre Codex, y **llama a la skill por su nombre**: *"$reels-3d hazme un reel de por qué los gatos amasan"*. Codex puede no activarla sola si solo le escribes la idea.
+
+Para que investigue con fuentes, Codex necesita tener activa la búsqueda web. Tu voz y tu canal quedan guardados en `~/.reels-3d`, igual que en Claude Code.
+
 ## Qué puedes pedirle
 
 - *"Hazme un reel de por qué bostezamos cuando otro bosteza, con acento mexicano"*
