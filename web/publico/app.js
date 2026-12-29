@@ -16,12 +16,19 @@ function medios(t) { // sin t son los del video que se está por crear
 }
 
 // ---------- crear ----------
+const instala = (id) => accion(async (ev) => { ev.currentTarget.textContent = 'Instalando… 1 o 2 minutos'; try { E.motores = await api(`motor/${id}/instalar`, {}); } finally { pinta(); } });
+// Abre la ventana de la cuenta y va mirando sola hasta que la persona entra
+let esperando = null; const entra = (id) => accion(async () => {
+  const r = await api(`motor/${id}/entrar`, {}); avisa(r.orden ? `Abre una terminal y escribe:\n${r.orden}` : 'Se abrió una ventana negra y tu navegador. Entra con tu cuenta y vuelve aquí: la página se da cuenta sola.');
+  clearInterval(esperando); let n = 0; esperando = setInterval(async () => { if (++n > 60) return clearInterval(esperando); const m = await api('motor/revisar', {}).catch(() => null); if (m?.[id]?.listo) { clearInterval(esperando); E.motores = m; avisa(`Listo, ya entraste a ${m[id].nombre}.`); pinta(); } }, 5000);
+});
+const remedio = (id, m) => (m.listo ? null : m.falta === 'clave' ? h('button', { type: 'button', onclick: abreAjustes }, 'Poner la clave') : m.falta === 'instalar' ? h('button', { type: 'button', onclick: instala(id) }, `Instalar ${m.nombre}`) : h('button', { type: 'button', onclick: entra(id) }, 'Iniciar sesión'));
 function falta(id) {
   const m = E.motores[id]; if (!m || m.listo) return null;
   const revisar = h('button', { type: 'button', onclick: accion(async () => { E.motores = await api('motor/revisar', {}); pinta(); }) }, 'Ya está, revisar');
-  if (m.falta === 'clave') return h('div', { className: 'arreglo' }, h('p', {}, m.detalle + ' Créala en platform.deepseek.com y pégala en Ajustes. Se guarda solo en esta computadora.'), h('div', { className: 'fila' }, h('button', { type: 'button', onclick: abreAjustes }, 'Poner la clave')));
-  if (m.falta === 'instalar') return h('div', { className: 'arreglo' }, h('p', {}, m.detalle + ' Lo puedo instalar aquí; tarda uno o dos minutos.'), h('div', { className: 'fila' }, h('button', { type: 'button', onclick: accion(async (ev) => { ev.currentTarget.textContent = 'Instalando…'; try { E.motores = await api(`motor/${id}/instalar`, {}); } finally { pinta(); } }) }, `Instalar ${m.nombre}`), revisar));
-  return h('div', { className: 'arreglo' }, h('p', {}, m.detalle + ' Se abre una ventana aparte donde entras tú mismo; esta web nunca ve tu contraseña.'), h('div', { className: 'fila' }, h('button', { type: 'button', onclick: accion(async () => { const r = await api(`motor/${id}/entrar`, {}); if (r.orden) avisa(`Abre una terminal y escribe:\n${r.orden}`); }) }, 'Iniciar sesión'), revisar));
+  if (m.falta === 'clave') return h('div', { className: 'arreglo' }, h('p', {}, m.detalle + ' Créala en platform.deepseek.com y pégala en Ajustes. Se guarda solo en esta computadora.')); // el botón está en la tarjeta
+  if (m.falta === 'instalar') return h('div', { className: 'arreglo' }, h('p', {}, m.detalle + ' Toca Instalar en su tarjeta; tarda uno o dos minutos.'), h('div', {}, revisar));
+  return h('div', { className: 'arreglo' }, h('p', {}, m.detalle + ' Toca Iniciar sesión en su tarjeta: se abre una ventana aparte donde entras tú mismo; esta web nunca ve tu contraseña.'), h('div', {}, revisar));
 }
 let sonido; function crear() {
   const g = (k, v) => { forma[k] = v; localStorage.forma = JSON.stringify(forma); }, listo = E.taller.listo; forma.motor ||= Object.keys(E.motores).find((k) => E.motores[k].listo) || 'claude'; forma.acento = E.acentos[forma.acento] ? forma.acento : 'neutro'; forma.genero ||= 'hombre'; forma.estilo ||= '3d'; forma.duracion ||= 'corto';
@@ -31,7 +38,7 @@ let sonido; function crear() {
     h('fieldset', {}, h('legend', {}, 'Cómo se ve'), h('div', { className: 'motores par' }, [['3d', '3D', 'Caricatura con volumen: carros, animales, ciudad'], ['2d', '2D', 'Muñecos tipo sticker: historias, deportes, mapas y tus fotos']].map(([v, n, d]) => h('label', {}, h('input', { type: 'radio', name: 'estilo', value: v, checked: forma.estilo === v, onchange: () => { g('estilo', v); pinta(); } }), h('b', {}, n), h('small', {}, d))))),
     forma.estilo === '2d' && h('fieldset', {}, h('legend', {}, 'Tus fotos y clips, si quieres que salgan'), medios()),
     h('fieldset', {}, h('legend', {}, 'Cuánto dura'), h('div', { className: 'motores par' }, [['corto', 'Corto', 'De 45 a 65 segundos'], ['largo', 'Largo', 'Hasta 2 minutos y medio; tarda y gasta más']].map(([v, n, d]) => h('label', {}, h('input', { type: 'radio', name: 'duracion', value: v, checked: forma.duracion === v, onchange: () => { g('duracion', v); pinta(); } }), h('b', {}, n), h('small', {}, d))))),
-    h('fieldset', {}, h('legend', {}, 'Quién lo escribe y lo anima'), h('div', { className: 'motores' }, Object.entries(E.motores).map(([k, m]) => h('label', { className: m.listo ? '' : 'falta' }, h('input', { type: 'radio', name: 'motor', value: k, checked: forma.motor === k, onchange: () => { g('motor', k); pinta(); $(`[name=motor][value=${k}]`)?.focus(); } }), h('b', {}, m.nombre), h('small', {}, m.detalle))))),
+    h('fieldset', {}, h('legend', {}, 'Quién lo escribe y lo anima'), h('div', { className: 'motores' }, Object.entries(E.motores).map(([k, m]) => h('div', { className: 'motor' }, h('label', { className: m.listo ? '' : 'falta' }, h('input', { type: 'radio', name: 'motor', value: k, checked: forma.motor === k, onchange: () => { g('motor', k); pinta(); $(`[name=motor][value=${k}]`)?.focus(); } }), h('b', {}, m.nombre), h('small', {}, m.detalle)), remedio(k, m))))),
     falta(forma.motor),
     listo && h('div', { className: 'voces' },
       h('label', {}, h('span', {}, 'Acento'), h('select', { onchange: (e) => g('acento', e.target.value) }, Object.keys(E.acentos).map((a) => h('option', { value: a, selected: a === forma.acento }, mayus(a))))),

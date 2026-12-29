@@ -6,9 +6,8 @@
 2. En Claude abre **Configuración → Capacidades** y enciende la **ejecución de código y creación de archivos**.
 3. Ahí mismo, enciende el **acceso a la red**. Para tener las voces con acento, agrega `speech.platform.bing.com` a los sitios permitidos (o permite todos los dominios). En cuentas Team o Enterprise lo hace quien administra. Sin este permiso el video sale igual, pero con una sola voz: hombre, mexicano.
 4. Sube la skill. Según tu versión de Claude está en uno de estos lugares:
-   - **Configuración → Capacidades → Skills → Subir skill**
-   - **Personalizar (Customize) → Skills → + → Subir una skill**
-   - **Plugins → Agregar → Subir plugin**
+   - **[Complementos (Plugins)](https://claude.ai/plugins) → Agregar → Cargar complemento**
+   - **[Personalizar (Customize) → Habilidades (Skills)](https://claude.ai/customize/skills) → + → Crear habilidad → Cargar una habilidad**
 5. Elige `reels-3d.zip` y déjala encendida. Si ya tenías una versión anterior, bórrala primero o reemplázala con esta.
 6. Abre un chat nuevo y escribe tu idea: *"Hazme un reel de por qué los gatos amasan"*.
 

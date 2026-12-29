@@ -45,6 +45,7 @@ Los videos, en la carpeta `reels-3d-videos` de tu usuario. Las herramientas y aj
 
 | Qué ves | Qué hacer |
 |---|---|
+| "Falta iniciar sesión" | Toca **Iniciar sesión** en esa tarjeta. Se abre una ventana negra y tu navegador: entra con tu cuenta y vuelve a la página. Si no se abre nada, abre **Símbolo del sistema** y escribe `claude auth login` (o `codex login`) |
 | Se detuvo a la mitad | Toca **Continuar**; sigue donde iba |
 | Llegaste al límite de tu plan | Espera a que se renueve y toca **Continuar**, o haz el video con otro motor |
 | Salió con otra voz | El servicio de acentos no respondió. Revisa tu internet y pide un cambio |
