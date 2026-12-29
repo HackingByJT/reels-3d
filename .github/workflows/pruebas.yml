@@ -26,3 +26,17 @@ jobs:
         run: node web/pruebas/programas.mjs
       - name: Hacer un video desde la web
         run: node web/pruebas/completa.mjs
+      - name: Abrir con doble clic en Iniciar.bat
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          SIN_ABRIR: '1'
+        run: |
+          Start-Process cmd -ArgumentList '/c', 'Iniciar.bat' -RedirectStandardOutput salida.txt -RedirectStandardError error.txt
+          $r = $null
+          foreach ($i in 1..90) { try { $r = Invoke-RestMethod http://localhost:3210/api/estado; if ($r.taller.listo -or $r.taller.error) { break } } catch {}; Start-Sleep 2 }
+          Get-Content salida.txt, error.txt
+          if (-not $r.taller.listo) { throw "No abrió: $($r.taller.error)" }
+          $p = Invoke-WebRequest http://localhost:3210/ -UseBasicParsing
+          if ($p.Content -notmatch 'reels-3d') { throw 'La página no carga' }
+          Write-Host 'TODO BIEN'
