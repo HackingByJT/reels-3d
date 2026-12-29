@@ -39,8 +39,8 @@ function lanza(t, fase, f) {
   });
 }
 async function turno(t, mensaje, op, senal) {
-  const r = await MOTORES[t.motor].turno({ carpeta: carpeta(t), sistema: I.SISTEMA, mensaje, sesion: t.sesion, senal, avisa: (m) => anota(t, m), ...op });
-  guarda(t, { sesion: r.sesion, nota: r.texto.slice(0, 600), ...(r.uso ? { costo: (t.costo || 0) + r.uso.dolares } : {}) }); return r.texto;
+  const r = await MOTORES[t.motor].turno({ carpeta: carpeta(t), sistema: I.SISTEMA, mensaje, sesion: t.sesion, senal, avisa: (m) => anota(t, m), gasta: (d) => guarda(t, { costo: (t.costo || 0) + d }), ...op });
+  guarda(t, { sesion: r.sesion, nota: r.texto.slice(0, 600) }); return r.texto;
 }
 function sellaVoz(t) { const f = path.join(carpeta(t), 'reel.json'), r = lee(f); r.voz = { ...r.voz, id: acentos[t.acento][t.genero === 'mujer' ? 1 : 0], acento: t.acento }; delete r.voz.motor; fs.writeFileSync(f, JSON.stringify(r, null, 2)); }
 async function revisaGuion(t, senal) {

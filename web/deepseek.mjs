@@ -62,23 +62,23 @@ export async function armar(cuerpo, avisa = () => {}) {
   if (!fin) throw new Error('DeepSeek cortó la respuesta'); m.content = m.content.filter(Boolean); return m;
 }
 
-export async function turno({ carpeta, sistema, mensaje, imagenes = [], sesion, investigar, avisa, senal }) {
+export async function turno({ carpeta, sistema, mensaje, imagenes = [], sesion, investigar, avisa, gasta = () => {}, senal }) {
   if (!clave()) throw new Error('Falta la clave de DeepSeek. Ponla en Ajustes.');
   const f = path.join(carpeta, 'build/deepseek.json'), M = sesion && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [];
   const nuevo = [...imagenes.map(imagen), { type: 'text', text: mensaje }];
   if (M.at(-1)?.role === 'user') M.at(-1).content.push(...nuevo); else M.push({ role: 'user', content: nuevo }); // si un corte lo dejó esperando, sigue desde ahí
-  const tools = [...HERRAMIENTAS, ...(investigar ? [{ type: 'deepseek_web_search', name: 'deepseek_web_search' }] : [])], uso = { tokens: 0, dolares: 0 };
+  const tools = [...HERRAMIENTAS, ...(investigar ? [{ type: 'deepseek_web_search', name: 'deepseek_web_search' }] : [])];
   for (let paso = 0; paso < 60; paso++) {
     const r = await pedir({ model: MODELO, max_tokens: 64000, system: sistema, thinking: { type: 'enabled' }, output_config: { effort: 'high' }, tools, messages: M }, senal, (b) => {
-      if (b.type === 'server_tool_use') avisa(b.input?.queries ? `Busca: ${b.input.queries.join(', ')}` : b.input?.url ? `Lee ${b.input.url}` : 'Busca en la web'); else if (b.type === 'tool_use') avisa(b.name === 'leer_archivo' ? `Lee ${b.input?.ruta}` : `Escribe ${b.input?.ruta}`);
+      if (b.type === 'server_tool_use') avisa(b.input?.queries ? `Busca: ${b.input.queries.join(', ')}` : b.input?.url ? `Lee ${b.input.url.replace(/#\d+$/, '')}` : 'Busca en la web'); else if (b.type === 'tool_use') avisa(b.name === 'leer_archivo' ? `Lee ${b.input?.ruta}` : `Escribe ${b.input?.ruta}`);
     });
-    const u = r.usage, cache = u.cache_read_input_tokens || 0, nuevo = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0), sale = u.output_tokens || 0; uso.tokens += cache + nuevo + sale; uso.dolares += (nuevo * PRECIO.nuevo + cache * PRECIO.cache + sale * PRECIO.salida) / 1e6;
+    const u = r.usage, cache = u.cache_read_input_tokens || 0, nuevo = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0), sale = u.output_tokens || 0; gasta((nuevo * PRECIO.nuevo + cache * PRECIO.cache + sale * PRECIO.salida) / 1e6);
     if (r.stop_reason === 'refusal') throw new Error('DeepSeek no quiso trabajar este tema. Prueba con otra idea o con otro motor.');
     if (r.stop_reason === 'max_tokens' || r.content.some((b) => b.roto)) { M.at(-1).content.push({ type: 'text', text: 'Tu respuesta anterior se cortó por larga. Hazlo por partes: escribe el archivo con menos texto y complétalo con editar_archivo.' }); continue; }
     M.push({ role: 'assistant', content: r.content }); const pide = r.content.filter((b) => b.type === 'tool_use');
     if (pide.length) M.push({ role: 'user', content: pide.map((b) => { let c; try { c = usar(carpeta, b.name, b.input || {}); } catch (e) { c = 'ERROR: ' + e.message; } return { type: 'tool_result', tool_use_id: b.id, content: c }; }) });
     fs.writeFileSync(f, JSON.stringify(M));
-    if (!pide.length) return { texto: r.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n'), sesion: 'api', uso };
+    if (!pide.length) return { texto: r.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n'), sesion: 'api' };
   }
   throw new Error('DeepSeek dio demasiadas vueltas sin terminar. Toca Continuar o prueba con otro motor.');
 }
