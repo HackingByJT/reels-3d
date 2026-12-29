@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo de reels-3d: un loro con forma de pantalla vertical y pico de botón de play">
+  <defs><clipPath id="c"><rect x="136" y="44" width="232" height="412" rx="58"/></clipPath></defs>
+  <g stroke="#17122b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M136 102 L98 128 V426 A58 58 0 0 0 156 484 H310 L348 452 Z" fill="#1c7d55"/>
+    <g clip-path="url(#c)" stroke="none">
+      <rect x="136" y="44" width="232" height="412" fill="#33b864"/>
+      <path d="M136 44 H368 V132 Q300 92 236 120 T136 152 Z" fill="#e5484d"/>
+      <path d="M368 300 V456 H226 Q236 352 368 300 Z" fill="#ffd23f"/>
+      <path d="M136 262 Q226 278 222 360 Q216 428 136 456 Z" fill="#1f8f8a"/>
+    </g>
+    <path d="M140 266 Q226 280 222 360 Q216 420 158 446" fill="none" stroke-width="12"/>
+    <rect x="136" y="44" width="232" height="412" rx="58" fill="none"/>
+    <path d="M306 228 Q306 200 332 213 L456 278 Q476 290 456 302 L332 367 Q306 380 306 352 Z" fill="#ffc62e"/>
+    <circle cx="258" cy="178" r="47" fill="#fff" stroke-width="14"/>
+  </g>
+  <circle cx="272" cy="178" r="22" fill="#17122b"/><circle cx="280" cy="169" r="8" fill="#fff"/>
+</svg>

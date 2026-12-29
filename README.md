@@ -1,28 +1,81 @@
-# Skill para Claude: reels explicativos en 3D
+<p align="center"><img src=".github/recursos/banner.jpg" alt="reels-3d: escribe una idea y recibe un reel 3D listo para publicar" width="100%"></p>
 
-Escribe una idea en una línea y recibe un MP4 vertical (1080×1920, 45 a 65 s) listo para TikTok, Reels o Shorts, con investigación y fuentes, guion con tu acento, voz en off, escenas 3D animadas, subtítulos palabra por palabra y efectos de sonido.
+<p align="center">
+<a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-2fae74?style=flat-square&labelColor=4a3a78"></a>
+<a href="reels-3d/INSTALAR.md"><img alt="Funciona con Claude" src="https://img.shields.io/badge/Claude-skill-d97757?style=flat-square&labelColor=4a3a78&logo=claude&logoColor=white"></a>
+<a href="reels-3d/INSTALAR.md#en-codex"><img alt="Funciona con Codex" src="https://img.shields.io/badge/Codex-skill-4b7be5?style=flat-square&labelColor=4a3a78"></a>
+<a href="reels-3d/referencias/voces.md"><img alt="11 acentos en español" src="https://img.shields.io/badge/acentos-11-ff5fa2?style=flat-square&labelColor=4a3a78"></a>
+<a href="reels-3d/referencias/modelos.md"><img alt="42 modelos 3D" src="https://img.shields.io/badge/modelos_3D-42-8a57d6?style=flat-square&labelColor=4a3a78&logo=threedotjs&logoColor=white"></a>
+<img alt="Video de 1080 por 1920" src="https://img.shields.io/badge/video-1080×1920-ffc62e?style=flat-square&labelColor=4a3a78">
+</p>
 
-> "Hazme un reel de por qué los perros persiguen a los motores"
+# reels-3d: skill de Claude y Codex para crear reels 3D
 
-- **Instalar** en claude.ai, Claude Code o Codex: [reels-3d/INSTALAR.md](reels-3d/INSTALAR.md)
-- **Armar el zip para subirlo a Claude**: `bash reels-3d/scripts/reel.sh config --empaquetar reels-3d.zip --limpio`
+Escribe una idea en una línea y recibe un video vertical para TikTok, Reels o Shorts. La skill investiga el tema con fuentes, escribe el guion con tu acento, lo narra, lo anima en 3D y le pone subtítulos y sonido. Sin cámara y sin editar.
 
-## Qué trae `reels-3d/`
+> **Tú escribes:** *"Hazme un reel de por qué los perros persiguen a los motores, con acento dominicano"*
 
-| Carpeta | Contenido |
-|---|---|
-| `SKILL.md` | Lo que sigue Claude, de la idea al video |
-| `motor/` | Mundo 3D (three.js), unos 45 modelos propios, textos y subtítulos animados |
-| `scripts/` | Instalación, voz, sonido, render y control de calidad |
-| `ejemplos/` | 5 reels completos: guion, fuentes, animación y lámina |
-| `referencias/` | Guías de guion, escenas, modelos, voces y problemas |
-| `voces/` | Voz de respaldo que funciona sin internet |
-| `evals/` | Casos de prueba de la skill (no van en el zip) |
+<p align="center"><img src=".github/recursos/demo.webp" alt="Fragmentos animados de los cinco reels de ejemplo" width="100%"></p>
 
-Para ver un ejemplo en video: `bash reels-3d/scripts/reel.sh todo reels-3d/ejemplos/perros-y-motores`.
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  A([Tu idea]) --> B[Investiga<br>con fuentes] --> C[Escribe<br>el guion] --> D{¿Lo<br>apruebas?}
+  D -- cambios --> C
+  D -- sí --> E[Voz con<br>tu acento] --> F[Escenas 3D<br>y sonido] --> G([MP4, caption<br>y fuentes])
+```
+
+- **Datos con fuente**: busca de dónde sale cada dato y te entrega los enlaces para que los revises.
+- **Tu acento**: dominicano, mexicano, colombiano, argentino, español, puertorriqueño, venezolano, chileno, peruano, cubano o neutro. También puedes usar tu propia voz.
+- **Todo sincronizado**: cada movimiento cae en la palabra que lo nombra, con subtítulos palabra por palabra.
+- **Listo para subir**: MP4 de 1080×1920 a 30 cuadros por segundo, de 45 a 65 segundos, con caption y hashtags.
+- **42 modelos 3D propios**: personas, animales, vehículos, ciudad y objetos. Si falta uno, lo construye.
+- **Recuerda tu canal**: guarda tu nombre, voz y acento.
+
+## Instalación
+
+**Claude Code**
+
+```bash
+git clone https://github.com/HackingByJT/Skill-for-claude.git
+mkdir -p ~/.claude/skills && cp -r Skill-for-claude/reels-3d ~/.claude/skills/
+```
+
+**claude.ai**: descarga `reels-3d.zip` desde [Releases](../../releases) y súbelo en Configuración → Capacidades → Skills, sin descomprimirlo.
+
+**Codex**: copia la carpeta a `~/.agents/skills/` y llámala con `$reels-3d`.
+
+Los permisos y detalles de cada uno están en **[INSTALAR.md](reels-3d/INSTALAR.md)**. La primera vez instala sus herramientas sola, en 2 a 5 minutos.
+
+## Ejemplos incluidos
+
+| Reel | Acento | Duración | Mira |
+|---|---|---|---|
+| Por qué los perros persiguen a los motores | Dominicano | 52 s | [guion](reels-3d/ejemplos/perros-y-motores/reel.json) · [lámina](reels-3d/ejemplos/perros-y-motores/lamina.jpg) |
+| Por qué hablan los loros | Mexicano | 56 s | [guion](reels-3d/ejemplos/loros-que-hablan/reel.json) · [lámina](reels-3d/ejemplos/loros-que-hablan/lamina.jpg) |
+| La vibración fantasma del celular | Colombiano | 45 s | [guion](reels-3d/ejemplos/celular-fantasma/reel.json) · [lámina](reels-3d/ejemplos/celular-fantasma/lamina.jpg) |
+| El tapón fantasma | Dominicano | 62 s | [guion](reels-3d/ejemplos/tapon-fantasma/reel.json) · [lámina](reels-3d/ejemplos/tapon-fantasma/lamina.jpg) |
+| El efecto puerta | Neutro | 51 s | [guion](reels-3d/ejemplos/efecto-puerta/reel.json) · [lámina](reels-3d/ejemplos/efecto-puerta/lamina.jpg) |
+
+Para generar uno: `bash reels-3d/scripts/reel.sh todo reels-3d/ejemplos/loros-que-hablan`
+
+<details>
+<summary><b>Ver los modelos 3D</b></summary>
+<br>
+<img src="reels-3d/referencias/catalogo.jpg" alt="Catálogo de personas, animales, vehículos, ciudad y objetos en 3D" width="100%">
+</details>
 
 ## Lo que conviene saber
 
-- Las voces con acento salen del servicio en línea de Microsoft Edge por medio de `edge-tts`. Son gratis, pero no hay contrato que garantice que sigan. Si fallan, la skill trae una voz mexicana que no necesita internet ([origen y licencia](reels-3d/voces/ORIGEN.txt)), o puedes usar tu propia grabación.
-- Los 24 efectos y la música opcional se generan por código, sin grabaciones de nadie. La letra es Figtree (licencia OFL, incluida).
-- Three.js, Chromium, ffmpeg, edge-tts y piper se descargan al instalar; cada uno conserva su propia licencia.
+- Las voces con acento usan un servicio en línea gratuito de Microsoft Edge que puede cambiar. Si falla, la skill usa una voz mexicana que funciona sin internet y te avisa.
+- Se probó en Linux. En Mac y en Windows (con WSL o Git Bash) debería funcionar, pero falta confirmarlo.
+- Escucha cada video antes de publicarlo: la voz puede tropezar con nombres y palabras de barrio.
+
+## Colaborar y licencia
+
+¿Tienes un modelo, un ejemplo o una corrección? Lee [CONTRIBUTING.md](CONTRIBUTING.md) o abre un [issue](../../issues).
+
+Creado por **HackingByJT** con licencia [MIT](LICENSE). Las piezas de otros autores están en [TERCEROS.md](reels-3d/TERCEROS.md). Proyecto independiente, sin relación con Anthropic ni OpenAI.
+
+<p align="center"><img src=".github/recursos/logo.svg" alt="Logo de reels-3d" width="72"></p>
