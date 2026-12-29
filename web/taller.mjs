@@ -103,6 +103,10 @@ async function animar(t, senal, encargo) {
     if (r.codigo) { if (++arreglos > 6) throw new Error('Las escenas siguen con errores después de varios intentos. Toca Continuar para probar otra vez.\n' + errores(r).slice(-400)); anota(t, 'Corrige las escenas'); await turno(t, I.arreglarEscenas(errores(r)), {}, senal); continue; }
     guarda(t); if (miradas >= 2) break; miradas++; anota(t, 'Mira cómo quedó'); const antes = firma(js); await turno(t, I.mirar(miradas), { imagenes: laminas(t) }, senal); if (firma(js) === antes) break;
   }
+  return dibujar(t, senal);
+}
+async function dibujar(t, senal) {
+  const d = carpeta(t), js = path.join(d, 'escenas.js');
   for (let i = 0; ; i++) {
     guarda(t, { fase: 'video' }); anota(t, 'Dibuja el video'); const r = await reel(['render', d], { senal, linea: (l) => { const m = l.match(/^(\d+)%\s+\(faltan ~(\d+) s\)/); if (m) guarda(t, { progreso: +m[1], faltan: +m[2] }); } }); if (r.codigo) throw new Error(errores(r));
     const v = salida(r).match(/^Video: (.+)$/m); if (!v) throw new Error('No encuentro el video terminado.'); anota(t, 'Revisa el video'); guarda(t, { progreso: null }); const q = await reel(['revisar', d], { senal }), malas = salida(q).split(/\r?\n/).filter((l) => /^\s*✘/.test(l));
@@ -132,6 +136,7 @@ export function aprobar(t) { if (t.fase !== 'aprobar') throw new Error('Este gui
 export function continuar(t) {
   if (!t.error) throw new Error('No hay nada que continuar.');
   if (!t.guionListo) lanza(t, 'guion', (s) => hacerGuion(t, s)); else if (t.fase === 'guion') guarda(t, { fase: 'aprobar', error: null });
+  else if (t.fase === 'video') lanza(t, 'video', async (s) => { await dibujar(t, s); guarda(t, { fase: 'listo', encargo: null }); }); // las escenas ya están: solo falta dibujar, sin gastar del modelo
   else lanza(t, 'escenas', async (s) => { await animar(t, s, t.encargo ? I.cambiarVideo(t.encargo) : null); guarda(t, { fase: 'listo', encargo: null }); });
 }
 export const detener = (t) => activos.get(t.id)?.abort();
