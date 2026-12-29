@@ -17,6 +17,7 @@ async function obrero(escala = 1) {
   await p.route('**/*', (r) => (/^(data|blob):/.test(r.request().url()) || r.request().url().startsWith(URL0) ? r.continue() : r.abort()));  // las escenas no salen a internet
   try { await p.goto(URL0); await p.waitForFunction(() => window.lista, null, { timeout: 30000 }); const info = await p.evaluate((e) => window.preparar({ escala: e }), escala); return { b, p, info, foto: async (t, c) => { try { const r = Buffer.from(await p.evaluate(([t, c]) => window.cuadro(t, c), [t, c]), 'base64'); if (err.length) throw new Error('error de WebGL'); return r; } catch (e) { throw falla(e); } } }; } catch (e) { await b.close(); throw falla(e); }
 }
+// El peso importa: hay que poder descargarlo del chat y subirlo desde el teléfono. Se queda en unos 25 MB.
 const lista = (d) => (fs.existsSync(path.join(PROY, d)) ? fs.readdirSync(path.join(PROY, d)).sort() : []);
 const salir = (c, m) => { if (m) console.error(m); srv.close(); process.exit(c); };
 
@@ -25,14 +26,14 @@ try {
     const ts = String(A.cuadros).split(',').map(Number), n = Math.min(os.cpus().length, 4, Math.ceil(ts.length / 2)); fs.mkdirSync(A.destino, { recursive: true }); let i = 0;
     await Promise.all(Array.from({ length: n }, async () => { const o = await obrero(+(A.escala || 1)); while (i < ts.length) { const k = i++; fs.writeFileSync(path.join(A.destino, `c${String(k).padStart(3, '0')}.jpg`), await o.foto(ts[k], 0.9)); } await o.b.close(); })); salir(0);
   }
-  const L = JSON.parse(fs.readFileSync(path.join(PROY, 'build/linea_tiempo.json'))), total = Math.round(L.dur * FPS), T = 45, h = crypto.createHash('sha1');
+  const L = JSON.parse(fs.readFileSync(path.join(PROY, 'build/linea_tiempo.json'))), total = Math.round(L.dur * FPS), T = 45, CRF = L.dur > 80 ? '25' : '22', h = crypto.createHash('sha1').update(CRF);
   for (const f of [path.join(PROY, 'escenas.js'), path.join(PROY, 'build/linea_tiempo.json'), path.join(PROY, 'build/config.json'), ...fs.readdirSync(path.join(SKILL, 'motor')).sort().map((f) => path.join(SKILL, 'motor', f)), ...lista('medios').map((f) => path.join(PROY, 'medios', f))]) h.update(fs.readFileSync(f));
   const raiz = path.join(PROY, 'build/trozos'), dir = path.join(raiz, h.digest('hex').slice(0, 12)); if (fs.existsSync(raiz)) for (const d of fs.readdirSync(raiz)) if (path.join(raiz, d) !== dir) fs.rmSync(path.join(raiz, d), { recursive: true }); fs.mkdirSync(dir, { recursive: true });
   const nom = (i) => path.join(dir, `t${String(i).padStart(4, '0')}.mp4`), todos = Array.from({ length: Math.ceil(total / T) }, (_, i) => i), cola = todos.filter((i) => !fs.existsSync(nom(i))), N = Math.max(1, Math.min(+(A.obreros || Math.max(1, os.cpus().length)), cola.length)), lim = +(A.limite || 1e9); let hechos = todos.length - cola.length; const ya = hechos;
   if (ya) console.log(`Continúo: ${ya}/${todos.length} trozos ya estaban listos`);
   if (cola.length) await Promise.all(Array.from({ length: N }, async () => {
     const o = await obrero(); let peor = 0; while (cola.length && seg() + peor < lim) {
-      const i = cola.shift(), t1 = seg(), tmp = nom(i) + '.tmp.mp4', ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-threads', '1', '-g', '30', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', FPS, tmp], { stdio: ['pipe', 'inherit', 'inherit'] }), fin = new Promise((k, m) => { ff.on('close', (c) => (c ? m(new Error('ffmpeg falló')) : k())); ff.on('error', m); });
+      const i = cola.shift(), t1 = seg(), tmp = nom(i) + '.tmp.mp4', ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', CRF, '-threads', '1', '-g', '30', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', FPS, tmp], { stdio: ['pipe', 'inherit', 'inherit'] }), fin = new Promise((k, m) => { ff.on('close', (c) => (c ? m(new Error('ffmpeg falló')) : k())); ff.on('error', m); });
       for (let f = i * T; f < Math.min(total, (i + 1) * T); f++) if (!ff.stdin.write(await o.foto(f / FPS))) await new Promise((k) => ff.stdin.once('drain', k));
       ff.stdin.end(); await fin; fs.renameSync(tmp, nom(i)); hechos++; peor = Math.max(peor, seg() - t1); const v = seg() / (hechos - ya); if (hechos % 4 === 0 || hechos === todos.length) console.log(`${Math.round(hechos / todos.length * 100)}%  (faltan ~${Math.round(v * (todos.length - hechos))} s)`);
     } await o.b.close();
