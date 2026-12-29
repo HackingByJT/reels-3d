@@ -4,7 +4,7 @@ Escribe una idea en una línea y recibe un MP4 vertical (1080×1920, 45 a 65 s) 
 
 > "Hazme un reel de por qué los perros persiguen a los motores"
 
-- **Instalar**: [reels-3d/INSTALAR.md](reels-3d/INSTALAR.md)
+- **Instalar** en claude.ai, Claude Code o Codex: [reels-3d/INSTALAR.md](reels-3d/INSTALAR.md)
 - **Armar el zip para subirlo a Claude**: `bash reels-3d/scripts/reel.sh config --empaquetar reels-3d.zip --limpio`
 
 ## Qué trae `reels-3d/`
