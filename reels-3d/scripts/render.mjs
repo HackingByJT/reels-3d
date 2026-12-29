@@ -17,7 +17,7 @@ async function obrero(escala = 1) {
   await p.route('**/*', (r) => (/^(data|blob):/.test(r.request().url()) || r.request().url().startsWith(URL0) ? r.continue() : r.abort()));  // las escenas no salen a internet
   try { await p.goto(URL0); await p.waitForFunction(() => window.lista, null, { timeout: 30000 }); const info = await p.evaluate((e) => window.preparar({ escala: e }), escala); return { b, p, info, foto: async (t, c) => { try { const r = Buffer.from(await p.evaluate(([t, c]) => window.cuadro(t, c), [t, c]), 'base64'); if (err.length) throw new Error('error de WebGL'); return r; } catch (e) { throw falla(e); } } }; } catch (e) { await b.close(); throw falla(e); }
 }
-// El peso importa: hay que poder descargarlo del chat y subirlo desde el teléfono. Se queda en unos 25 MB.
+// El peso importa: hay que poder descargarlo del chat y subirlo desde el teléfono. Salen de 15 a 45 MB.
 const lista = (d) => (fs.existsSync(path.join(PROY, d)) ? fs.readdirSync(path.join(PROY, d)).sort() : []);
 const salir = (c, m) => { if (m) console.error(m); srv.close(); process.exit(c); };
 
