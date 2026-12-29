@@ -51,7 +51,7 @@ git clone https://github.com/HackingByJT/reels-3d.git
 mkdir -p ~/.claude/skills && cp -r reels-3d/reels-3d ~/.claude/skills/
 ```
 
-**claude.ai**: descarga `reels-3d.zip` desde [Releases](../../releases) y súbelo en Configuración → Capacidades → Skills, sin descomprimirlo.
+**claude.ai**: descarga `reels-3d.zip` desde [Releases](../../releases) y súbelo en [Complementos](https://claude.ai/plugins) → Agregar → Cargar complemento, sin descomprimirlo.
 
 **Codex**: copia la carpeta a `~/.agents/skills/` y llámala con `$reels-3d`.
 
