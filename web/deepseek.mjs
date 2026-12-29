@@ -38,7 +38,7 @@ async function pedir(cuerpo, senal, avisa) {
   for (let i = 0; ; i++) {
     let r, vacio = true;
     try {
-      r = await fetch(BASE + '/anthropic/v1/messages', { method: 'POST', signal: senal, headers: { 'content-type': 'application/json', 'x-api-key': clave() }, body: JSON.stringify({ ...cuerpo, stream: true }) });
+      r = await fetch(BASE + '/anthropic/v1/messages', { method: 'POST', signal: senal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + clave() }, body: JSON.stringify({ ...cuerpo, stream: true }) });
       if (r.ok) return await armar(r.body, (b) => { vacio = false; avisa(b); });
       const d = (await r.text()).slice(0, 300); if (![429, 500, 502, 503, 504].includes(r.status) || i >= 4) throw Object.assign(new Error(MENSAJES[r.status] || `DeepSeek respondió ${r.status}: ${d}`), { fatal: true });
     } catch (e) { if (senal?.aborted) throw new Cancelado(); if (e.fatal) throw e; if (i >= 4) throw new Error('Se perdió la conexión con DeepSeek. Revisa tu internet y toca Continuar.'); }
