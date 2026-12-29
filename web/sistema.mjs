@@ -25,7 +25,7 @@ export function buscar(nombre) {
 let _py, _version; export const piezas = () => python() && path.join(HOGAR, 'py' + _version);
 export function python() {
   if (_py) return _py;
-  for (const c of WIN ? [['py', '-3'], ['python'], ['python3']] : [['python3'], ['python']]) { const r = spawnSync(c[0], [...c.slice(1), '-c', 'import sys; print('version %d.%d' % sys.version_info[:2] if sys.version_info >= (3, 9) else 'vieja')'], { encoding: 'utf8', windowsHide: true }); const v = /version (\S+)/.exec(r.stdout || ''); if (r.status === 0 && v) { _version = v[1]; return (_py = c); } }
+  for (const c of WIN ? [['py', '-3'], ['python'], ['python3']] : [['python3'], ['python']]) { const r = spawnSync(c[0], [...c.slice(1), '-c', `import sys; print('version %d.%d' % sys.version_info[:2] if sys.version_info >= (3, 9) else 'vieja')`], { encoding: 'utf8', windowsHide: true }); const v = /version (\S+)/.exec(r.stdout || ''); if (r.status === 0 && v) { _version = v[1]; return (_py = c); } }
   return null;
 }
 
