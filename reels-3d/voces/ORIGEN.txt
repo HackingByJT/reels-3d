@@ -1,0 +1,5 @@
+es_MX-ald-medium: voz de Piper en español de México.
+Origen: https://huggingface.co/rhasspy/piper-voices (es/es_MX/ald/medium)
+Datos: https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset
+Licencia de los datos: Unlicense (http://unlicense.org). Modelo base: rdh (CC0).
+Cambio hecho aquí: pesos comprimidos a 8 bits para que quepa en la skill (63 MB -> 17 MB).

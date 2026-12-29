@@ -1,0 +1,23 @@
+{
+  "titulo": "Por qué hablan los loros",
+  "voz": { "id": "es-MX-DaliaNeural", "velocidad": 8 },
+  "escenas": [
+    { "id": "gancho", "texto": "Tu loro no te está hablando. Está tratando de encajar en tu familia.", "resaltar": ["familia"], "sfx": [["loro", 0.1], ["pop", "hablando"], ["brillo", "familia"]] },
+    { "id": "selva", "texto": "En la selva, los loros viven en grupo y aprenden los sonidos de los otros loros.", "transicion": "barrido", "sfx": [["viento", 0], ["loro", "loros", 0.6], ["loro", "sonidos", 0.8]] },
+    { "id": "casa", "texto": "Pero si lo metes en una casa, su grupo ahora eres tú.", "resaltar": ["tú"], "sfx": [["puerta", "metes", 0.6], ["ding", "tú"]] },
+    { "id": "copia", "texto": "Entonces hace lo mismo que haría allá afuera: copiar a los suyos.", "sfx": [["pop", "copiar"], ["loro", "suyos", 0.7]] },
+    { "id": "estudio", "texto": "Y tiene con qué. En 2015, un equipo comparó el cerebro de nueve tipos de loro.", "transicion": "barrido", "sfx": [["ding", "2015", 0.7], ["conteo", "comparó", 0.8], ["golpe", "nueve", 0.7]] },
+    { "id": "anillo", "texto": "Otras aves que aprenden sonidos, como los colibríes, tienen un centro para eso. El loro tiene ese centro... y además, un anillo extra alrededor.", "resaltar": ["anillo"], "sfx": [["pop", "centro"], ["subida", "además", 0.7], ["brillo", "anillo"]] },
+    { "id": "edad", "texto": "Ese anillo tendría al menos 29 millones de años.", "sfx": [["conteo", "menos"], ["golpe", "años", 0.6]] },
+    { "id": "ojo", "texto": "Y es más grande en las especies famosas por hablar. Ojo: todavía no está probado que esa sea la razón.", "transicion": "corte", "sfx": [["pop", "grande"], ["error", "Ojo", 0.6]] },
+    { "id": "significa", "texto": "¿Y sabe lo que dice? No como tú. Su \"¿cómo estás?\" probablemente significa: mira, alguien entró.", "transicion": "barrido", "sfx": [["loro", "cómo", 0.7], ["puerta", "alguien", 0.7], ["pop", "significa"]] },
+    { "id": "final", "texto": "Así que tómalo como un cumplido: ya eres de su bandada. Mándaselo a quien tiene un loro grosero.", "sfx": [["brillo", "cumplido"], ["notifica", "Mándaselo"], ["loro", "grosero"]] }
+  ],
+  "caption": "No es un truco: tu loro te adoptó. 🦜\n¿Qué es lo primero que aprendió a decir el tuyo?",
+  "hashtags": ["loros", "animales", "sabiasque", "ciencia", "curiosidades"],
+  "fuentes": [
+    { "dato": "El loro trata a la gente de la casa como a su bandada (Irene Pepperberg); en libertad se fija en otros loros; el \"¿cómo estás?\" como \"alguien entró\" (Timothy Wright)", "url": "https://www.audubon.org/news/why-do-parrots-talk" },
+    { "dato": "Núcleo y anillo en el cerebro de nueve especies; al menos 29 millones de años; más grande en especies que imitan el habla (relación aún sin probar)", "url": "https://www.eurekalert.org/news-releases/780206" },
+    { "dato": "Estudio original (Chakraborty y otros, PLOS ONE, 2015)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4479475/" }
+  ]
+}
