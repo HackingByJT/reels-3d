@@ -26,6 +26,11 @@ jobs:
         run: node web/pruebas/programas.mjs
       - name: Hacer un video desde la web
         run: node web/pruebas/completa.mjs
+      - name: Python demasiado nuevo, sin voz de respaldo
+        if: runner.os == 'Windows'
+        run: |
+          py -3 --version
+          py -3 reels-3d/scripts/reel.py preparar
       - name: Abrir con doble clic en Iniciar.bat
         if: runner.os == 'Windows'
         shell: pwsh

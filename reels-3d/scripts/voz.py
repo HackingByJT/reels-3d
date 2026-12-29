@@ -84,7 +84,9 @@ def baja_piper(n):
 _pip = {}
 def piper(texto, v):
     try: from piper_tts import PiperVoice, SynthesisConfig
-    except ImportError: from piper import PiperVoice, SynthesisConfig
+    except ImportError:
+        try: from piper import PiperVoice, SynthesisConfig
+        except ImportError: raise SinVoz("piper: la voz de respaldo no está instalada para esta versión de Python")
     n = v.get("piper") or (v["id"] if "_" in v["id"] else ACENTOS.get(v.get("acento"), ACENTOS["neutro"])[2])
     if n not in _pip: _pip[n] = PiperVoice.load(str(baja_piper(n)))
     pv = _pip[n]; ch = list(pv.synthesize(texto, SynthesisConfig(length_scale=1 / (1 + v.get("velocidad", 8) / 100)))); f = HOGAR / f"tmp{os.getpid()}.f32"
@@ -150,4 +152,5 @@ if __name__ == "__main__" and "--probar" in sys.argv:
     try: edge("Hola", {"id": "es-DO-EmilioNeural"}); print("  ✔ voces con acento (dominicano, mexicano, colombiano...)")
     except SinVoz as e:
         print(f"  ! voces con acento no disponibles en esta red ({str(e)[:110]})")
-        print("  ✔ se usará la voz de respaldo incluida (hombre, México). Para tener acentos: referencias/voces.md")
+        try: import piper as _; print("  ✔ se usará la voz de respaldo incluida (hombre, México). Para tener acentos: referencias/voces.md")
+        except ImportError: print("  ! tampoco hay voz de respaldo: revisa tu internet")

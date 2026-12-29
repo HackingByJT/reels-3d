@@ -21,9 +21,12 @@ def main():
     if sys.version_info < (3, 9): mal("falta Python 3.9+"); return 1
     if not (HOGAR / "package.json").exists(): (HOGAR / "package.json").write_text('{"private":true,"name":"reels-3d-local"}')
     a = None if (HOGAR / "node_modules/three/build/three.module.js").exists() else abre("npm.log", npm, "i", "--loglevel=error", "--no-audit", "--no-fund", "three@0.188.0")
-    b = None if corre("pip.log", sys.executable, "-c", "import numpy, edge_tts, piper") else abre("pip.log", *pip("numpy", "edge-tts==7.4.3", "piper-tts==1.9.3"))
+    b = None if corre("pip.log", sys.executable, "-c", "import numpy, edge_tts") else abre("pip.log", *pip("numpy", "edge-tts==7.4.3"))
     ok("motor 3D (three.js)") if not a or a.wait() == 0 else mal("no se pudo instalar three.js: " + cola("npm.log"))
-    ok("voces (edge-tts, piper)") if not b or b.wait() == 0 else mal("no se pudieron instalar las voces: " + cola("pip.log"))
+    ok("voces con acento (edge-tts)") if not b or b.wait() == 0 else mal("no se pudieron instalar las voces: " + cola("pip.log"))
+    p = lambda: corre("piper.log", sys.executable, "-c", "import piper")
+    if p() or (corre("piper.log", *pip("piper-tts==1.9.3")) and p()): ok("voz de respaldo sin internet (piper)")
+    else: di("  ! la voz de respaldo no se pudo instalar en Python {}.{}; los acentos funcionan igual con internet".format(*sys.version_info))
 
     ff = HOGAR / ("ffmpeg.exe" if WIN else "ffmpeg"); hay = lambda: shutil.which("ffmpeg") or ff.exists()
     if not hay() and shutil.which("apt-get"): corre("ff.log", "apt-get", "install", "-y", "-q", "ffmpeg") or (shutil.which("sudo") and corre("ff.log", "sudo", "-n", "apt-get", "install", "-y", "-q", "ffmpeg"))
