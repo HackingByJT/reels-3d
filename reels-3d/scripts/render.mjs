@@ -4,7 +4,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const A = {}; process.argv.slice(2).forEach((a, i, l) => { if (a.startsWith('--')) A[a.slice(2)] = l[i + 1]?.startsWith('--') || l[i + 1] === undefined ? true : l[i + 1]; });
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), PROY = path.resolve(A.proyecto), FPS = 30, t0 = Date.now(), seg = () => (Date.now() - t0) / 1000;
 const RUTAS = [['/three/', path.join(HOGAR, 'node_modules/three')], ['/motor/', path.join(SKILL, 'motor')], ['/fuentes/', path.join(SKILL, 'fuentes')], ['/proyecto/', PROY]];
-const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]); let f; if (u === '/') f = path.join(SKILL, 'motor/index.html'); else if (u === '/config.json') f = path.join(PROY, 'build/config.json');
   else for (const [p, d] of RUTAS) if (u.startsWith(p)) { f = path.join(d, u.slice(p.length)); if (!f.startsWith(d + path.sep)) f = null; }
@@ -17,6 +17,7 @@ async function obrero(escala = 1) {
   await p.route('**/*', (r) => (/^(data|blob):/.test(r.request().url()) || r.request().url().startsWith(URL0) ? r.continue() : r.abort()));  // las escenas no salen a internet
   try { await p.goto(URL0); await p.waitForFunction(() => window.lista, null, { timeout: 30000 }); const info = await p.evaluate((e) => window.preparar({ escala: e }), escala); return { b, p, info, foto: async (t, c) => { try { const r = Buffer.from(await p.evaluate(([t, c]) => window.cuadro(t, c), [t, c]), 'base64'); if (err.length) throw new Error('error de WebGL'); return r; } catch (e) { throw falla(e); } } }; } catch (e) { await b.close(); throw falla(e); }
 }
+const lista = (d) => (fs.existsSync(path.join(PROY, d)) ? fs.readdirSync(path.join(PROY, d)).sort() : []);
 const salir = (c, m) => { if (m) console.error(m); srv.close(); process.exit(c); };
 
 try {
@@ -25,7 +26,7 @@ try {
     await Promise.all(Array.from({ length: n }, async () => { const o = await obrero(+(A.escala || 1)); while (i < ts.length) { const k = i++; fs.writeFileSync(path.join(A.destino, `c${String(k).padStart(3, '0')}.jpg`), await o.foto(ts[k], 0.9)); } await o.b.close(); })); salir(0);
   }
   const L = JSON.parse(fs.readFileSync(path.join(PROY, 'build/linea_tiempo.json'))), total = Math.round(L.dur * FPS), T = 45, h = crypto.createHash('sha1');
-  for (const f of [path.join(PROY, 'escenas.js'), path.join(PROY, 'build/linea_tiempo.json'), path.join(PROY, 'build/config.json'), ...fs.readdirSync(path.join(SKILL, 'motor')).sort().map((f) => path.join(SKILL, 'motor', f))]) h.update(fs.readFileSync(f));
+  for (const f of [path.join(PROY, 'escenas.js'), path.join(PROY, 'build/linea_tiempo.json'), path.join(PROY, 'build/config.json'), ...fs.readdirSync(path.join(SKILL, 'motor')).sort().map((f) => path.join(SKILL, 'motor', f)), ...lista('medios').map((f) => path.join(PROY, 'medios', f))]) h.update(fs.readFileSync(f));
   const raiz = path.join(PROY, 'build/trozos'), dir = path.join(raiz, h.digest('hex').slice(0, 12)); if (fs.existsSync(raiz)) for (const d of fs.readdirSync(raiz)) if (path.join(raiz, d) !== dir) fs.rmSync(path.join(raiz, d), { recursive: true }); fs.mkdirSync(dir, { recursive: true });
   const nom = (i) => path.join(dir, `t${String(i).padStart(4, '0')}.mp4`), todos = Array.from({ length: Math.ceil(total / T) }, (_, i) => i), cola = todos.filter((i) => !fs.existsSync(nom(i))), N = Math.max(1, Math.min(+(A.obreros || Math.max(1, os.cpus().length)), cola.length)), lim = +(A.limite || 1e9); let hechos = todos.length - cola.length; const ya = hechos;
   if (ya) console.log(`Continúo: ${ya}/${todos.length} trozos ya estaban listos`);

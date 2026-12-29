@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reel-en-2d
+expected_outcome: |
+  Un MP4 vertical de 45 a 65 s en estilo 2D de calcomanías, con fuentes reales y sin modelos 3D.

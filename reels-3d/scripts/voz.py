@@ -145,7 +145,7 @@ def generar(proy, reel, cfg, motor=None):
         e["ini"], e["fin"] = round(e["ini"], 3), round(e["fin"], 3)
         for w in e["palabras"]: w["ini"], w["fin"] = round(w["ini"], 3), round(w["fin"], 3)
     if cierre: L[-1]["fin"] = round(finvoz + 0.3, 3)
-    linea = dict(dur=round(dur, 3), finVoz=round(finvoz, 3), cierre=cierre, motor=usado, voz=v["id"], escenas=L); (b / "linea_tiempo.json").write_text(json.dumps(linea, ensure_ascii=False, indent=1), "utf-8"); audio.astype(np.float32).tofile(b / "voz.f32"); return linea
+    linea = dict(estilo=reel.get("estilo", "3d"), dur=round(dur, 3), finVoz=round(finvoz, 3), cierre=cierre, motor=usado, voz=v["id"], escenas=L); (b / "linea_tiempo.json").write_text(json.dumps(linea, ensure_ascii=False, indent=1), "utf-8"); audio.astype(np.float32).tofile(b / "voz.f32"); return linea
 
 if __name__ == "__main__" and "--probar" in sys.argv:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

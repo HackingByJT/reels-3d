@@ -1,0 +1,13 @@
+{
+  "titulo": "Título corto del reel",
+  "estilo": "2d",
+  "duracion": "corto",
+  "musica": "no",
+  "escenas": [
+    { "id": "gancho", "texto": "¿Pregunta que engancha en una línea?", "resaltar": ["engancha"], "sfx": [["golpe", "engancha"]] },
+    { "id": "idea", "texto": "Aquí va la primera idea, corta y clara.", "transicion": "corte", "sfx": [["pop", "idea"]] }
+  ],
+  "caption": "",
+  "hashtags": [],
+  "fuentes": [{ "dato": "Qué dato respalda", "url": "https://..." }]
+}

@@ -1,10 +1,10 @@
 """reels-3d: de guion a MP4 vertical.
 
   preparar                          instala todo (una vez)
-  config [clave=valor ...]          ver o guardar: canal, acento, genero, voz, motor, velocidad, frase_cierre, musica
+  config [clave=valor ...]          ver o guardar: canal, acento, genero, voz, motor, velocidad, frase_cierre, musica, estilo (3d o 2d)
   config --empaquetar SALIDA.zip    crea una copia de la skill con tu configuración adentro (para claude.ai); con --limpio, sin ella (para repartir)
   voces [--muestra ID ARCHIVO.mp3]  acentos disponibles, o una muestra para oír uno
-  nuevo CARPETA                     crea un proyecto (reel.json + escenas.js)
+  nuevo CARPETA [--estilo 2d]       crea un proyecto (reel.json + escenas.js); sin --estilo usa el de tu configuración
   validar CARPETA                   revisa guion, duración, efectos y fuentes
   voz CARPETA [--muda]              genera la voz y los tiempos por palabra
   hoja CARPETA [--por-escena N]     storyboard: una lámina con cuadros de todas las escenas
@@ -20,7 +20,9 @@ AQUI = Path(__file__).resolve().parent; SKILL = AQUI.parent; HOGAR = Path(os.env
 os.environ.update(REELS_HOME=str(HOGAR), PATH=os.environ.get("PATH", "") + os.pathsep + str(HOGAR), PYTHONUTF8="1")
 for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)  # la consola de Windows no es UTF-8
 CFG = HOGAR / "config.json"
-BASE = {"canal": "", "acento": "neutro", "genero": "hombre", "voz": {"motor": "edge", "velocidad": 8, "tono": 0}, "frase_cierre": "Sígueme para más", "musica": "no", "subtitulos": {"tam": 62, "y": 330}}
+BASE = {"canal": "", "acento": "neutro", "genero": "hombre", "voz": {"motor": "edge", "velocidad": 8, "tono": 0}, "frase_cierre": "Sígueme para más", "musica": "no", "estilo": "3d", "subtitulos": {"tam": 62, "y": 330}}
+ESTILOS = ("3d", "2d"); METAS = {"corto": (45, 65), "largo": (65, 150)}; FOTO, CLIP = (".jpg", ".jpeg", ".png", ".webp"), (".mp4", ".mov", ".webm", ".m4v")
+def meta(reel): return METAS.get(reel.get("duracion") or "corto", METAS["corto"])
 def morir(m): print("ERROR: " + str(m)); sys.exit(1)
 def lee(p):
     try: return json.loads(Path(p).read_text("utf-8"))
@@ -51,6 +53,7 @@ def orden_config(a):
         if k == "acento" and v not in ACENTOS: morir(f"acento '{v}' no existe. Hay: {', '.join(ACENTOS)}")
         if k == "genero" and v not in ("hombre", "mujer"): morir("genero es hombre o mujer")
         if k == "musica" and v not in ("no", "misterio", "alegre"): morir("musica es no, misterio o alegre")
+        if k == "estilo" and v not in ESTILOS: morir("estilo es 3d o 2d")
         if k == "motor" and v not in ("edge", "piper", "propia"): morir("motor es edge, piper o propia")
         if k == "canal" and v and not v.startswith("@"): v = "@" + v
         if k in ("motor", "velocidad", "tono", "voz"):
@@ -66,8 +69,10 @@ def proyecto(a):
     p = Path(a[0]).resolve(); return p, lee(p / "reel.json")
 def validar(p, reel, callado=False):
     from audio import SFX; from voz import norma
-    E, mal, av = reel.get("escenas") or [], [], []; ids = [e.get("id") for e in E]
+    E, mal, av = reel.get("escenas") or [], [], []; a, b = meta(reel); ids = [e.get("id") for e in E]
     if not E: morir("reel.json no tiene escenas")
+    if reel.get("estilo", "3d") not in ESTILOS: mal.append("estilo debe ser 3d o 2d")
+    if reel.get("duracion", "corto") not in METAS: mal.append("duracion debe ser corto (45 a 65 s) o largo (65 a 150 s)")
     if len(set(ids)) != len(ids): mal.append("hay ids de escena repetidos")
     pal = 0
     for e in E:
@@ -82,8 +87,13 @@ def validar(p, reel, callado=False):
         if e.get("transicion", "fundido") not in ("fundido", "corte", "barrido"): mal.append(f"'{i}': transicion debe ser fundido, corte o barrido")
     js = (p / "escenas.js").read_text("utf-8") if (p / "escenas.js").exists() else ""
     if js: mal += [f"escenas.js no define '{i}'" for i in ids if i and not re.search(rf"(^|[\s,{{'\"]){re.escape(i)}['\"]?\s*[(:]", js)]
+    if js and reel.get("estilo") != "2d" and "motor/dos.js" in js: mal.append('escenas.js usa el motor 2D pero a reel.json le falta "estilo": "2d"')
+    if js and reel.get("estilo") == "2d" and re.search(r"motor/modelos\.js", js): mal.append("escenas.js usa modelos 3D en un reel 2D; importa motor/dos.js")
+    sin = re.sub(r"(?<!:)//.*|/\*.*?\*/", "", js)
+    for n in sorted(set(re.findall(r"""['"`]([^'"`\n/]+\.(?:jpe?g|png|webp|mp4|mov|webm|m4v))['"`]""", sin, re.I))):
+        if not (p / "medios" / n).exists(): mal.append(f"escenas.js usa '{n}' y no está en la carpeta medios/. Hay: {', '.join(medios(p)) or 'nada'}")
     seg = pal / 3.3 + sum(float(e.get("pausa", .12)) for e in E) + 2.4
-    if seg < 45 or seg > 65: av.append(f"con {pal} palabras saldría de ~{seg:.0f} s; la meta es 45 a 65 s (unas 135 a 195 palabras)")
+    if seg < a or seg > b: av.append(f"con {pal} palabras saldría de ~{seg:.0f} s; la meta es {a} a {b} s (unas {135 if a == 45 else 205} a {195 if b == 65 else 460} palabras)")
     if len(E) and len(E[0]["texto"].split()) > 16: av.append("el gancho es largo; que la primera escena se diga en menos de 5 s")
     if not reel.get("fuentes"): av.append("no hay fuentes")
     if not reel.get("caption"): av.append("falta el caption")
@@ -99,9 +109,28 @@ def orden_voz(p, reel, a=()):
     except voz.SinVoz as e: morir(e)
     print(f"Voz: {L['voz'] if L['motor'] == 'edge' else L['motor']}   Duración: {L['dur']:.1f} s")
     for e in L["escenas"]: print(f"  {e['ini']:5.1f}-{e['fin']:5.1f}  {e['id']:<14} " + " ".join(f"{w['p']}·{w['ini'] - e['ini']:.1f}" for w in e["palabras"]))
-    if not 45 <= L["dur"] <= 65: print(f"  ! dura {L['dur']:.0f} s; la meta es 45 a 65")
+    x, y = meta(reel)
+    if not x <= L["dur"] <= y: print(f"  ! dura {L['dur']:.0f} s; la meta es {x} a {y}")
     return L
-def al_dia(p, reel):
+def medios(p): d = p / "medios"; return sorted(f.name for f in d.iterdir() if f.suffix.lower() in FOTO + CLIP) if d.is_dir() else []
+def preparar_clips(p, L):
+    """Pasa cada clip de medios/ a imágenes sueltas (30 por segundo, sin sonido), para dibujarlo exacto en cualquier cuadro"""
+    import hashlib
+    R = {}
+    for n in medios(p):
+        f = p / "medios" / n
+        if f.suffix.lower() not in CLIP: continue
+        h = hashlib.sha1(f"{n}{f.stat().st_size}{f.stat().st_mtime_ns}".encode()).hexdigest()[:12]; d = p / "build/clips" / h
+        if not (d / "listo").exists():
+            d.mkdir(parents=True, exist_ok=True); print(f"  preparando el clip {n}")
+            r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(f), "-t", "60", "-an", "-vf", "fps=30,scale='min(1080,iw)':-2", "-q:v", "4", str(d / "%05d.jpg")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if r.returncode or not any(d.glob("*.jpg")): morir(f"no pude leer el clip medios/{n}: {r.stderr.strip()[-200:]}")
+            (d / "listo").write_text("1")
+        k = len(list(d.glob("*.jpg"))); R[n] = {"dir": h, "n": k, "dur": k / 30}
+    if L.get("clips", {}) != R: L["clips"] = R; (p / "build/linea_tiempo.json").write_text(json.dumps(L, ensure_ascii=False, indent=1), "utf-8")
+    return L
+def al_dia(p, reel): return preparar_clips(p, _al_dia(p, reel))
+def _al_dia(p, reel):
     """rehace la voz si el guion o la configuración cambiaron"""
     f = p / "build/linea_tiempo.json"; c = p / "build/config.json"
     if not f.exists() or f.stat().st_mtime < (p / "reel.json").stat().st_mtime or not c.exists() or lee(c) != config(): return orden_voz(p, reel)
@@ -137,7 +166,7 @@ def orden_revisar(p, reel):
     if not m.exists(): morir("todavía no hay video; usa render")
     o = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(m), "-vf", "scale=270:-2,blackdetect=d=0.4:pix_th=0.06,freezedetect=n=0.0008:d=2.5", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr; d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", o); dur = int(d[2]) * 60 + float(d[3]); sumario = o[o.rindex("Summary"):]; I = float(re.search(r"I:\s+(-?[\d.]+|-inf)", sumario)[1]); pk = float(re.search(r"Peak:\s+(-?[\d.]+|-inf)", sumario)[1]); L = lee(p / "build/linea_tiempo.json"); fallas = 0
     def r(ok, t): nonlocal fallas; fallas += not ok; print(("  ✔ " if ok else "  ✘ ") + t)
-    r("1080x1920" in o, "tamaño 1080×1920"); r(" 30 fps" in o, "30 cuadros por segundo"); r(45 <= dur <= 65, f"duración {dur:.1f} s (meta 45-65)"); r(-15.5 <= I <= -12.5, f"volumen {I} LUFS (meta -14)"); r(pk <= -0.5, f"pico {pk} dB"); r(L["motor"] != "muda", f"voz: {L['motor']}")
+    r("1080x1920" in o, "tamaño 1080×1920"); r(" 30 fps" in o, "30 cuadros por segundo"); x, y = meta(reel); r(x <= dur <= y, f"duración {dur:.1f} s (meta {x}-{y})"); r(-15.5 <= I <= -12.5, f"volumen {I} LUFS (meta -14)"); r(pk <= -0.5, f"pico {pk} dB"); r(L["motor"] != "muda", f"voz: {L['motor']}")
     neg = [x for x in re.findall(r"black_start:([\d.]+)", o) if float(x) < L["finVoz"]]; r(not neg, "sin cuadros negros" if not neg else f"cuadros negros en {neg}"); q = [x for x in re.findall(r"freeze_start: ([\d.]+)", o) if float(x) < L["finVoz"] - 1]; r(not q, "nada congelado" if not q else f"imagen quieta más de 2.5 s en: {', '.join(q)} s"); r(bool(reel.get("fuentes")), f"{len(reel.get('fuentes', []))} fuentes"); r(m.stat().st_size < 100e6, f"pesa {m.stat().st_size / 1e6:.1f} MB")
     n = 24; f = p / "build/revision.jpg"; subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(m), "-vf", f"fps={n}/{dur:.2f},scale=230:-2,tile=8x3:padding=4", "-frames:v", "1", "-q:v", "3", str(f)], check=True); print("  Lámina para mirar:", f); return fallas
 def main():
@@ -154,9 +183,10 @@ def main():
         return print("\n".join(f"  {k:<15} hombre: {h:<22} mujer: {m}" for k, (h, m, _) in ACENTOS.items()))
     if o == "nuevo":
         if not a: morir("di el nombre de la carpeta")
-        p = Path(a[0])
+        p = Path(a[0]); est = (a[a.index("--estilo") + 1:] or [""])[0].lower() if "--estilo" in a else config().get("estilo", "3d")
+        if est not in ESTILOS: morir("estilo es 3d o 2d")
         if (p / "reel.json").exists(): morir(f"{p} ya existe")
-        shutil.copytree(SKILL / "plantilla", p, dirs_exist_ok=True); return print(f"Proyecto en {p.resolve()}: edita reel.json y escenas.js")
+        shutil.copytree(SKILL / ("plantilla2d" if est == "2d" else "plantilla"), p, dirs_exist_ok=True); return print(f"Proyecto {est.upper()} en {p.resolve()}: edita reel.json y escenas.js")
     if o not in ("validar", "voz", "hoja", "cuadro", "render", "revisar", "todo"): print(__doc__); sys.exit(0 if o in ("", "-h", "--help", "ayuda") else 1)
     p, reel = proyecto(a); a = a[1:]
     if o == "validar": validar(p, reel)

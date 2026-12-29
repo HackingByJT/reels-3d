@@ -1,4 +1,6 @@
-# Escribir escenas.js
+# Escribir escenas.js (3D)
+
+Para un reel en 2D la guía es `2d.md`; de esta página te sirven [tiempo](#tiempo), [textos](#textos-en-pantalla), [sonidos](#efectos-de-sonido) y [reel.json](#campos-de-reeljson).
 
 Contenido: [forma](#forma) · [tiempo](#tiempo) · [cámara](#cámara) · [cielo](#cielo-y-piso) · [textos](#textos-en-pantalla) · [sonidos](#efectos-de-sonido) · [reel.json](#campos-de-reeljson) · [trampas](#trampas-comunes)
 
@@ -87,13 +89,13 @@ Uno o dos textos por escena. No repitas la frase del subtítulo: el texto **agre
 
 ## Efectos de sonido
 
-`whoosh pop ding golpe sello tic conteo brillo subida motor pasa bocina freno ladrido loro vibra notifica pasos puerta latido error teclado lluvia viento`
+`whoosh pop ding golpe sello tic conteo brillo subida motor pasa bocina freno ladrido loro vibra notifica pasos puerta latido error teclado lluvia viento bate publico aplausos silbato flash`
 
 De 1 a 3 por escena, sobre la palabra del movimiento. Los barridos y el cierre ya traen su `whoosh`. `subida` va antes de un golpe; `conteo` con `ui.contador`; `sello` con `ui.sello`.
 
 ## Campos de reel.json
 
-`titulo` (da nombre al archivo), `escenas`, `caption`, `hashtags`, `fuentes: [{dato, url}]`. Opcionales: `voz: {id, velocidad, tono, motor}` solo para este video; `musica: "no" | "misterio" | "alegre"` (muchos creadores prefieren ponerle el audio de moda en la app); `cierre: false` quita la pantalla final del canal.
+`titulo` (da nombre al archivo), `estilo`: "3d" o "2d", `duracion`: "corto" (45 a 65 s) o "largo" (65 a 150 s), `escenas`, `caption`, `hashtags`, `fuentes: [{dato, url}]`. Opcionales: `voz: {id, velocidad, tono, motor}` solo para este video; `musica: "no" | "misterio" | "alegre"` (muchos creadores prefieren ponerle el audio de moda en la app); `cierre: false` quita la pantalla final del canal.
 Por escena: `id`, `texto`, `decir`, `resaltar`, `transicion`, `pausa`, `sfx`.
 
 ## Trampas comunes

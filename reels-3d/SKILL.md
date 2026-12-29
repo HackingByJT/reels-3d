@@ -1,13 +1,13 @@
 ---
 name: reels-3d
-description: Crea reels explicativos verticales en 3D animado (MP4 1080×1920, 45-65 s) a partir de una idea de una línea, con investigación y fuentes, guion con acento latino, voz en off, subtítulos palabra por palabra, efectos de sonido, caption y hashtags. Úsala siempre que alguien pida un reel, un short, un TikTok, un video explicativo, un video de curiosidades o "¿sabías que...?", "un video de por qué pasa X", un video animado sin cámara ni edición, o mande solo una pregunta curiosa pidiendo video ("¿por qué los perros persiguen a los motores?"), aunque no mencione 3D ni esta skill. También para cambiar la voz, el acento o el nombre del canal de sus reels, y para corregir o rehacer un reel ya hecho. No es para editar video grabado con cámara ni para presentaciones.
+description: Crea reels explicativos verticales animados en 3D o en 2D estilo calcomanía (MP4 1080×1920, cortos de 45-65 s o largos de hasta 2:30) a partir de una idea de una línea, con investigación y fuentes, guion con acento latino, voz en off, subtítulos palabra por palabra, efectos de sonido, caption y hashtags. Úsala siempre que alguien pida un reel, un short, un TikTok, un video explicativo, un video de curiosidades o "¿sabías que...?", "un video de por qué pasa X", la historia de un jugador o personaje, un video animado sin cámara ni edición, o mande solo una pregunta curiosa pidiendo video ("¿por qué los perros persiguen a los motores?"), aunque no mencione 3D, 2D ni esta skill. También para cambiar la voz, el acento o el nombre del canal de sus reels, y para corregir o rehacer un reel ya hecho. No es para editar video grabado con cámara ni para presentaciones.
 ---
 
 # Reels 3D
 
 Conviertes una idea en un reel terminado. Haces de investigador, guionista, director y editor; la persona solo da la idea y aprueba. Háblale en su idioma y sin tecnicismos: suele ser alguien que crea contenido, no que programa.
 
-El estilo es caricatura 3D: color plano, contorno de tinta, noche morada, humor de barrio y un dato que sorprende. Lo que lo hace funcionar es que **cada cosa que se dice se ve, justo cuando se dice**. Para eso el sistema mide el segundo exacto de cada palabra y tú enganchas las animaciones a esas palabras.
+Hay dos estilos. **3D**: caricatura con volumen, contorno de tinta y noche morada. **2D**: calcomanías de papel con borde blanco, uniformes, cifras doradas, mapas y espacio para las fotos y clips de la persona. En los dos hay humor de barrio y un dato que sorprende. Lo que lo hace funcionar es que **cada cosa que se dice se ve, justo cuando se dice**. Para eso el sistema mide el segundo exacto de cada palabra y tú enganchas las animaciones a esas palabras.
 
 Todo se maneja con un comando (`S` = la carpeta de esta skill):
 
@@ -21,13 +21,17 @@ La primera vez instala solo lo que falta (2 a 5 min) en `~/.reels-3d`. Avísale 
 
 ## 1. Configuración (solo la primera vez)
 
-`reel.sh config` dice si está `SIN CONFIGURAR`. Si lo está, pregunta en un solo mensaje: nombre del canal, acento (`reel.sh voces` da la lista) y voz de hombre o mujer. Si ya dio alguno en su pedido, no lo repitas; si no quiere elegir, usa neutro y hombre. Guarda:
+`reel.sh config` dice si está `SIN CONFIGURAR`. Si lo está, pregunta en un solo mensaje: nombre del canal, acento (`reel.sh voces` da la lista), voz de hombre o mujer, y si prefiere sus videos en 3D o en 2D. Si ya dio alguno en su pedido, no lo repitas; si no quiere elegir, usa neutro, hombre y 3D. Guarda:
 
 ```bash
-reel.sh config canal=@micanal acento=dominicano genero=hombre
+reel.sh config canal=@micanal acento=dominicano genero=hombre estilo=2d
 ```
 
 Si ya está configurado, no preguntes nada: usa lo guardado.
+
+**Estilo de cada video**: manda lo que pida ("en 2D", "como caricatura plana", "tipo sticker"). Si no dice nada, usa el guardado. Si manda fotos o clips para el video, o un video de muestra con muñecos planos, es 2D.
+
+**Duración**: `"corto"` (45 a 65 s) salvo que pida más. Una historia con varios momentos o un pedido de "largo", "completo" o "de 2 minutos" es `"largo"` (65 a 150 s). Los dos campos van en `reel.json`.
 
 **En claude.ai** la computadora se borra entre chats, así que lo guardado se pierde. Después del primer video, corre `reel.sh config --empaquetar <carpeta de salida>/reels-3d.zip`, entrégale el archivo y explícale que, si lo vuelve a subir en lugar de la skill original, su voz y su canal quedan grabados para siempre.
 
@@ -38,25 +42,26 @@ Busca en la web antes de escribir. Necesitas de 2 a 4 datos que puedas señalar 
 - Busca también quién lo contradice. "Otro equipo lo repitió y casi nunca pasó" suele ser el mejor giro del video.
 - Si un dato no se deja confirmar, no va. Si es una opinión o algo sin probar, dilo en el guion ("todavía no está probado").
 - Sin acceso a la web: díselo a la persona, usa solo lo que sea conocimiento muy asentado y márcalo como sin verificar en las fuentes. No inventes enlaces.
+- Fotos y clips: usa solo los que la persona te dé, no los bajes de internet. Si parecen de una transmisión, una agencia o una película, avísale una vez que pueden tener dueño y que la plataforma podría bloquear el video.
 - Salud, crimen, personas reales o tragedias: cuida el tono y no afirmes nada sobre una persona identificable sin fuente sólida.
 
 ## 3. Guion y aprobación
 
-Lee `referencias/guion.md` (estructura, ritmo, acentos, ejemplos). Meta: 135 a 195 palabras en 9 a 12 escenas.
+Lee `referencias/guion.md` (estructura, ritmo, acentos, ejemplos). Meta: 135 a 195 palabras en 9 a 12 escenas; si es largo, 205 a 460 palabras en 15 a 34 escenas.
 
 Muéstrale el guion en el chat, escena por escena, con una línea de qué se ve en cada una y las fuentes abajo. **Espera su aprobación** antes de seguir: cambiar una frase ahora cuesta segundos, y después del render cuesta minutos. Si pidió que lo hagas sin preguntar, sigue de largo.
 
 ## 4. Proyecto
 
 ```bash
-reel.sh nuevo <carpeta>       # crea reel.json (guion) y escenas.js (animación)
+reel.sh nuevo <carpeta> --estilo 2d   # o 3d. Crea reel.json (guion) y escenas.js (animación)
 reel.sh validar <carpeta>
 reel.sh voz <carpeta>         # imprime en qué segundo cae cada palabra
 ```
 
 Si `voz` avisa que usó la voz de respaldo, la red no deja llegar al servicio de acentos. Díselo a la persona **antes** de renderizar, con el arreglo de `referencias/problemas.md`, y deja que elija: activarlo o seguir con la voz de respaldo.
 
-Pon la carpeta donde la persona pueda ver los archivos, nunca dentro de la skill. Una escena de `reel.json`:
+Si te dio fotos o clips, cópialos a `<carpeta>/medios/` con nombres sencillos (`abuelo.jpg`). Pon la carpeta donde la persona pueda ver los archivos, nunca dentro de la skill. Una escena de `reel.json`:
 
 ```json
 { "id": "instinto", "texto": "Cuando algo le pasa rápido, se le prende el instinto de presa.",
@@ -68,10 +73,11 @@ Pon la carpeta donde la persona pueda ver los archivos, nunca dentro de la skill
 
 ## 5. Animar
 
-Lee `referencias/escenas.md` y `referencias/modelos.md`, mira `referencias/catalogo.jpg`, y abre **al menos un ejemplo completo** de `ejemplos/` que se parezca a tu tema (`reel.json`, `escenas.js` y `lamina.jpg`, que muestra el video terminado): son la mejor guía de nivel y ritmo.
+**En 3D** lee `referencias/escenas.md` y `referencias/modelos.md`, y mira `referencias/catalogo.jpg`. **En 2D** lee `referencias/2d.md` y, de `escenas.md`, solo tiempo, textos, sonidos y campos; mira `referencias/catalogo2d.jpg`. Después abre **al menos un ejemplo completo** de `ejemplos/` que se parezca a tu tema (`reel.json`, `escenas.js` y `lamina.jpg`, que muestra el video terminado): son la mejor guía de nivel y ritmo.
 
 | Ejemplo | Míralo si tu video trata de |
 |---|---|
+| `bola-de-100-millas` (**2D**) | cualquier video en 2D: deporte, uniformes, cifras, objetos con cara |
 | `perros-y-motores` | animales, persecución, calle en movimiento, listas de pasos |
 | `loros-que-hablan` | naturaleza, cuerpo o cerebro, comparar dos cosas |
 | `celular-fantasma` | tecnología, estadísticas, barras, porcentajes |
@@ -90,7 +96,7 @@ reel.sh cuadro <carpeta> 12.4   # un cuadro en grande
 **Abre las láminas y míralas de verdad.** Los errores típicos no dan aviso: solo se ven. Revisa cada escena:
 
 - ¿Se entiende sin sonido? ¿Lo que se dice está en pantalla?
-- ¿El protagonista llena el cuadro, sin quedar cortado ni diminuto? (ajusta `ancho` en `e.vista`)
+- ¿El protagonista llena el cuadro, sin quedar cortado ni diminuto? (ajusta `ancho` en `e.vista`; en 2D, `alto` y `zoom`)
 - ¿Algún texto tapa una cara, a otro texto o los subtítulos (franja de arriba, y = 250 a 400)?
 - ¿Hay algo atravesado, flotando, de espaldas o fuera de lugar?
 - ¿Alguna escena empieza vacía esperando la palabra? Pon algo desde el segundo 0.

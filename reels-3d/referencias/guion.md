@@ -14,9 +14,25 @@
 
 El "compártelo" señala a **alguien concreto y gracioso**, no "comparte este video". Es lo que más mueve el alcance.
 
+### Si es largo (65 a 150 s)
+
+Sirve para una historia: alguien, un momento, un récord. Mismo gancho corto, y después:
+
+| Parte | Segundos | Qué hace |
+|---|---|---|
+| Gancho | 0 a 5 | El dato imposible: "Le metió un jonrón a su verdugo... con 48 años." |
+| Escena | 5 a 25 | Dónde y cuándo. Lugar, fecha y quiénes, con un detalle que se pueda ver. |
+| Regreso | 25 a 60 | Cómo llegó ahí. Saltos cortos en el tiempo, una fecha por salto. |
+| Obstáculo | 60 a 85 | Lo que todos decían que no se podía. |
+| Momento | 85 a 120 | La jugada, segundo a segundo. Aquí se frena el ritmo. |
+| Qué significa | 120 a 140 | El número que lo pone en perspectiva. |
+| Compártelo | 140 a 150 | Alguien concreto y gracioso. |
+
+Son 205 a 460 palabras en 15 a 34 escenas de 3 a 6 segundos. Cada 15 o 20 segundos tiene que pasar algo nuevo (una pregunta, un giro, un número); si una parte solo repite, sobra. Un video largo flojo rinde menos que uno corto bueno.
+
 ## Reglas de oído
 
-- **135 a 195 palabras** en total. La voz va a unas 3.3 palabras por segundo.
+- **135 a 195 palabras** en total (205 a 460 si es largo). La voz va a unas 3.3 palabras por segundo.
 - Una idea por escena, 5 a 25 palabras. Una escena de más de 9 segundos aburre: pártela.
 - Frases cortas. Si no la dirías hablando con un amigo, reescríbela.
 - Escribe los números como quieres que se lean en pantalla: `22`, `78%`, `2015`. La voz los lee bien.
@@ -47,6 +63,7 @@ Cuida las que cambian de sentido entre países ("coger", "concha", "bicho", "pic
 
 ## Honestidad
 
+- En la historia de una persona real, cada fecha, cifra y frase entre comillas lleva fuente. Los chistes van sobre la situación, no sobre su vida privada.
 - Afirma solo lo que la fuente dice, con su tamaño real. "En un estudio con universitarios, casi nueve de cada diez" y no "el 90% de la gente".
 - Si redondeas, redondea sin exagerar: 95.9 es "casi 96", nunca "100".
 - Lo que nadie ha probado se dice así: "todavía no está probado". Da confianza y no quita fuerza.
