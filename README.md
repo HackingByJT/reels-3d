@@ -38,8 +38,8 @@ flowchart LR
 **Claude Code**
 
 ```bash
-git clone https://github.com/HackingByJT/Skill-for-claude.git
-mkdir -p ~/.claude/skills && cp -r Skill-for-claude/reels-3d ~/.claude/skills/
+git clone https://github.com/HackingByJT/reels-3d.git
+mkdir -p ~/.claude/skills && cp -r reels-3d/reels-3d ~/.claude/skills/
 ```
 
 **claude.ai**: descarga `reels-3d.zip` desde [Releases](../../releases) y súbelo en Configuración → Capacidades → Skills, sin descomprimirlo.
