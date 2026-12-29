@@ -1,7 +1,7 @@
-"""Instala lo necesario una sola vez en ~/.reels-3d (Windows, Mac y Linux). No toca el sistema, salvo ffmpeg por apt si falta y se puede."""
+"""Instala lo necesario una sola vez en ~/.reels-3d (Windows, Mac y Linux). Las piezas de Python van por versión, para quien tiene varias. No toca el sistema, salvo ffmpeg por apt si falta y se puede."""
 import os, shutil, subprocess, sys
 from pathlib import Path
-AQUI = Path(__file__).resolve().parent; HOGAR = Path(os.environ.get("REELS_HOME", Path.home() / ".reels-3d")); PY = HOGAR / "py"; WIN = os.name == "nt"; FALLAS = []
+AQUI = Path(__file__).resolve().parent; HOGAR = Path(os.environ.get("REELS_HOME", Path.home() / ".reels-3d")); PY = HOGAR / "py{}.{}".format(*sys.version_info); WIN = os.name == "nt"; FALLAS = []
 # sin internet: fallar pronto y decirlo
 os.environ.update(npm_config_fetch_retries="1", npm_config_fetch_retry_mintimeout="1000", npm_config_fetch_retry_maxtimeout="5000", npm_config_fetch_timeout="30000", PIP_RETRIES="1", PIP_DEFAULT_TIMEOUT="20", REELS_HOME=str(HOGAR), PYTHONPATH=str(PY), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
 def di(m): print(m, flush=True)

@@ -16,4 +16,4 @@ Los registros de instalación quedan en `~/.reels-3d/*.log`. Repetir `reel.sh pr
 | ERROR ... (escenas.js:42:10) | El error está en esa línea de `escenas.js`. |
 | imagen quieta más de 2.5 s | Dale movimiento a esa escena: cámara lenta, `.quieto(t)`, partículas. |
 
-En Windows usa Git Bash o WSL para `reel.sh`.
+En Windows sin bash, usa `python scripts\reel.py <orden>` en lugar de `reel.sh <orden>`; hace lo mismo.

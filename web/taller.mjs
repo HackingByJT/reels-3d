@@ -1,12 +1,12 @@
 // El camino de un video: guion → visto bueno → voz → escenas → revisión → video. Cada paso se guarda, así que un corte se retoma con Continuar.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { EventEmitter } from 'node:events';
-import { reel, Cancelado, SKILL, HOGAR, VIDEOS } from './sistema.mjs'; import { MOTORES } from './motores.mjs'; import * as I from './instrucciones.mjs';
+import { reel, piezas, Cancelado, SKILL, HOGAR, VIDEOS } from './sistema.mjs'; import { MOTORES } from './motores.mjs'; import * as I from './instrucciones.mjs';
 export const eventos = new EventEmitter(); const trabajos = new Map(), activos = new Map();
 const lee = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), carpeta = (t) => path.join(VIDEOS, t.id), firma = (f) => (fs.existsSync(f) ? crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex') : '');
 const norma = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9%]/g, '');
 const salida = (r) => (r.salida + r.error).replace(/\x1b\[[0-9;]*m/g, '').trim(), errores = (r) => salida(r).split(/\r?\n/).filter((l) => !/^\s+at |^\s*$/.test(l)).slice(-14).join('\n').slice(-3000);
 
-export let acentos = {}; export const preparado = () => fs.existsSync(path.join(HOGAR, 'listo'));
+export let acentos = {}; export const preparado = () => fs.existsSync(path.join(HOGAR, 'listo')) && !!piezas() && fs.existsSync(piezas());
 export async function cargarAcentos() { const r = await reel(['voces', '--json']); if (r.codigo) throw new Error(errores(r)); acentos = JSON.parse(r.salida); }
 export async function ajustes(cambios) { const a = cambios ? Object.entries(cambios).filter(([k]) => ['canal', 'frase_cierre', 'musica', 'velocidad'].includes(k)).map(([k, v]) => `${k}=${String(v).replace(/[\r\n]/g, ' ').slice(0, 80)}`) : [], r = await reel(['config', ...a]); if (r.codigo) throw new Error(errores(r)); const c = JSON.parse(r.salida.slice(0, r.salida.lastIndexOf('}') + 1)); return { canal: c.canal, frase_cierre: c.frase_cierre, musica: c.musica, velocidad: c.voz.velocidad }; }
 

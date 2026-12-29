@@ -16,7 +16,7 @@
 import json, os, re, shutil, signal, subprocess, sys, zipfile
 if hasattr(signal, 'SIGPIPE'): signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 from pathlib import Path
-AQUI = Path(__file__).resolve().parent; SKILL = AQUI.parent; HOGAR = Path(os.environ.get("REELS_HOME", Path.home() / ".reels-3d")); sys.path[:0] = [str(AQUI), str(HOGAR / "py")]
+AQUI = Path(__file__).resolve().parent; SKILL = AQUI.parent; HOGAR = Path(os.environ.get("REELS_HOME", Path.home() / ".reels-3d")); PY = HOGAR / "py{}.{}".format(*sys.version_info); sys.path[:0] = [str(AQUI), str(PY)]
 os.environ.update(REELS_HOME=str(HOGAR), PATH=os.environ.get("PATH", "") + os.pathsep + str(HOGAR), PYTHONUTF8="1")
 for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)  # la consola de Windows no es UTF-8
 CFG = HOGAR / "config.json"
@@ -142,7 +142,7 @@ def orden_revisar(p, reel):
     n = 24; f = p / "build/revision.jpg"; subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(m), "-vf", f"fps={n}/{dur:.2f},scale=230:-2,tile=8x3:padding=4", "-frames:v", "1", "-q:v", "3", str(f)], check=True); print("  Lámina para mirar:", f); return fallas
 def main():
     a = sys.argv[1:]; o = a.pop(0) if a else ""
-    if o == "preparar" or not (HOGAR / "listo").exists():
+    if o == "preparar" or not ((HOGAR / "listo").exists() and PY.exists()):
         if o != "preparar": print("Primera vez: instalando (2 a 5 min)...")
         r = subprocess.run([sys.executable, str(AQUI / "preparar.py")]).returncode
         if r or o == "preparar": sys.exit(r)

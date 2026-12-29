@@ -4,6 +4,7 @@
 <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-2fae74?style=flat-square&labelColor=4a3a78"></a>
 <a href="reels-3d/INSTALAR.md"><img alt="Funciona con Claude" src="https://img.shields.io/badge/Claude-skill-d97757?style=flat-square&labelColor=4a3a78&logo=claude&logoColor=white"></a>
 <a href="reels-3d/INSTALAR.md#en-codex"><img alt="Funciona con Codex" src="https://img.shields.io/badge/Codex-skill-4b7be5?style=flat-square&labelColor=4a3a78"></a>
+<a href="web/README.md"><img alt="Web local en Windows, Mac y Linux" src="https://img.shields.io/badge/web-localhost-35c274?style=flat-square&labelColor=4a3a78"></a>
 <a href="reels-3d/referencias/voces.md"><img alt="11 acentos en español" src="https://img.shields.io/badge/acentos-11-ff5fa2?style=flat-square&labelColor=4a3a78"></a>
 <a href="reels-3d/referencias/modelos.md"><img alt="42 modelos 3D" src="https://img.shields.io/badge/modelos_3D-42-8a57d6?style=flat-square&labelColor=4a3a78&logo=threedotjs&logoColor=white"></a>
 <img alt="Video de 1080 por 1920" src="https://img.shields.io/badge/video-1080×1920-ffc62e?style=flat-square&labelColor=4a3a78">
@@ -33,7 +34,13 @@ flowchart LR
 - **42 modelos 3D propios**: personas, animales, vehículos, ciudad y objetos. Si falta uno, lo construye.
 - **Recuerda tu canal**: guarda tu nombre, voz y acento.
 
-## Instalación
+## Úsala en una página, con Claude, Codex o DeepSeek
+
+<img src=".github/recursos/web.jpg" alt="La web de reels-3d: escribes la idea, eliges motor, acento y voz" width="100%">
+
+Descarga el proyecto, descomprímelo y haz doble clic en **`Iniciar.bat`** (en Mac o Linux, `bash iniciar.sh`). Se abre en `localhost`, solo para ti. Claude y Codex trabajan con tu cuenta, sin API; DeepSeek, con tu clave. Los pasos están en **[web/README.md](web/README.md)**.
+
+## Instalación como skill
 
 **Claude Code**
 
@@ -69,7 +76,7 @@ Para generar uno: `bash reels-3d/scripts/reel.sh todo reels-3d/ejemplos/loros-qu
 ## Lo que conviene saber
 
 - Las voces con acento usan un servicio en línea gratuito de Microsoft Edge que puede cambiar. Si falla, la skill usa una voz mexicana que funciona sin internet y te avisa.
-- Se probó en Linux. En Mac y en Windows (con WSL o Git Bash) debería funcionar, pero falta confirmarlo.
+- Cada cambio se prueba en Windows, Mac y Linux, con un video corto de principio a fin.
 - Escucha cada video antes de publicarlo: la voz puede tropezar con nombres y palabras de barrio.
 
 ## Colaborar y licencia

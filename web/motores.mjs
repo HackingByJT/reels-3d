@@ -1,6 +1,7 @@
 // Los tres motores con la misma forma: estado() dice si está listo y turno() hace un encargo. Claude y Codex usan el programa y la cuenta de la persona; DeepSeek, la API.
 import fs from 'node:fs'; import path from 'node:path'; import { buscar, correr, entorno, terminal, HOGAR } from './sistema.mjs'; import * as ds from './deepseek.mjs';
 const corto = (s, n = 110) => (s = String(s || '').replace(/\s+/g, ' ').trim()).length > n ? s.slice(0, n - 1) + '…' : s;
+const ultima = (s) => s.split('\n').filter((l) => l.trim() && !/^WARNING/.test(l)).slice(-3).join(' ');
 const json = (l) => { try { return JSON.parse(l); } catch { return null; } };
 
 const claude = {
@@ -20,7 +21,7 @@ const claude = {
         if (j.type === 'assistant') for (const b of j.message?.content || []) if (b.type === 'tool_use') { const i = b.input || {}; avisa(b.name === 'WebSearch' ? `Busca: ${corto(i.query)}` : b.name === 'WebFetch' ? `Lee ${corto(i.url)}` : /Write|Edit/.test(b.name) ? `Escribe ${path.basename(i.file_path || '')}` : b.name === 'Read' ? `Lee ${path.basename(i.file_path || '')}` : 'Revisa la carpeta'); }
       },
     });
-    if (!fin || fin.is_error || r.codigo) throw new Error('Claude no pudo seguir: ' + corto(fin?.result || r.error || `se cerró con el código ${r.codigo}`, 400));
+    if (!fin || fin.is_error || r.codigo) throw new Error('Claude no pudo seguir: ' + corto(fin?.result || ultima(r.error) || `se cerró con el código ${r.codigo}`, 400));
     return { texto: fin.result || '', sesion: id };
   },
 };
@@ -45,7 +46,7 @@ const codex = {
         else if (j.type === 'item.completed' && i.type === 'web_search') avisa(`Busca: ${corto(i.query)}`); else if (j.type === 'item.completed' && i.type === 'file_change') avisa(`Escribe ${(i.changes || []).map((c) => path.basename(c.path)).join(', ')}`); else if (j.type === 'item.started' && i.type === 'command_execution') avisa('Lee la guía y sus archivos');
       },
     });
-    if (falla || r.codigo) throw new Error('Codex no pudo seguir: ' + corto(json(falla)?.error?.message || falla || r.error || `se cerró con el código ${r.codigo}`, 400));
+    if (falla || r.codigo) throw new Error('Codex no pudo seguir: ' + corto(json(falla)?.error?.message || falla || ultima(r.error) || `se cerró con el código ${r.codigo}`, 400));
     return { texto, sesion: id };
   },
 };

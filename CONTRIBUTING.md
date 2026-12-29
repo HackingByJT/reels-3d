@@ -16,6 +16,8 @@ Abre un [issue](../../issues) con lo que pediste, el mensaje de error completo y
    bash reels-3d/scripts/reel.sh hoja reels-3d/ejemplos/loros-que-hablan
    ```
 
+   Si tocaste la web: `node web/pruebas/completa.mjs` hace un video corto sin gastar nada.
+
 3. Abre un pull request. Si cambia algo visual, incluye una captura.
 
 ## Reglas de la casa

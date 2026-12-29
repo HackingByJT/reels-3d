@@ -15,6 +15,8 @@ Todo se maneja con un comando (`S` = la carpeta de esta skill):
 bash "$S/scripts/reel.sh"          # muestra la ayuda
 ```
 
+En Windows sin bash es `python "$S\scripts\reel.py"`, con las mismas órdenes.
+
 La primera vez instala solo lo que falta (2 a 5 min) en `~/.reels-3d`. Avísale a la persona que esa espera ocurre una vez. Si algo falla, lee `referencias/problemas.md`.
 
 ## 1. Configuración (solo la primera vez)

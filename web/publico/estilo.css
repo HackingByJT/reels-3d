@@ -10,7 +10,7 @@
 h1, h2, h3, p { margin: 0 } h1 { font-size: 2.6rem; line-height: 1.05; font-weight: 900; letter-spacing: -.03em; text-wrap: balance } h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em }
 a { color: var(--ventana) } img { display: block }
 :focus-visible { outline: 3px solid var(--ventana); outline-offset: 3px }
-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px }
+header { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px }
 .marca { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 900; font-size: 1.4rem; letter-spacing: -.03em }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 64px; max-width: 1180px; margin: 0 auto; padding: 12px 40px 48px; align-items: start }
 #trabajo { display: grid; gap: 28px } .fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: center } .tenue { color: var(--tenue) } .chico { font-size: .9rem }

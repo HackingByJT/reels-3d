@@ -98,7 +98,7 @@ def propia(archivo, escenas):
     """Una sola grabación de todo el guion: se transcribe para saber cuándo se dice cada palabra."""
     try: from faster_whisper import WhisperModel
     except ImportError:
-        print("  instalando transcriptor (una sola vez)..."); subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", str(HOGAR / "py"), "faster-whisper"], check=True); from faster_whisper import WhisperModel
+        print("  instalando transcriptor (una sola vez)..."); subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", str(HOGAR / "py{}.{}".format(*sys.version_info)), "faster-whisper"], check=True); from faster_whisper import WhisperModel
     a, _ = recorta(decodifica(archivo)); a16 = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "16000", "-f", "f32le", "-"], input=a.tobytes(), capture_output=True, check=True).stdout, np.float32)
     ws = [e["texto"].split() for e in escenas]; seg, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a16, language="es", word_timestamps=True, initial_prompt=" ".join(sum(ws, []))[:800])
     m = [(w.word.strip(), w.start, w.end) for s in seg for w in s.words]; pal = alinear(sum(ws, []), m); parecido = difflib.SequenceMatcher(None, "".join(map(norma, sum(ws, []))), "".join(norma(x[0]) for x in m), autojunk=False).ratio()

@@ -24,7 +24,7 @@ Los nombres de los botones pueden variar un poco según tu versión de Claude. T
 unzip reels-3d.zip -d ~/.claude/skills/
 ```
 
-Abre Claude Code y pide tu video. Aquí la instalación y tu configuración se quedan guardadas en `~/.reels-3d`. Necesita Node 18+, Python 3.9+ y, si no los tienes, instala ffmpeg y un navegador por su cuenta. En Windows, usa WSL o Git Bash.
+Abre Claude Code y pide tu video. Aquí la instalación y tu configuración se quedan guardadas en `~/.reels-3d`. Necesita Node 18+, Python 3.9+ y, si no los tienes, instala ffmpeg y un navegador por su cuenta. En Windows no hace falta bash: Claude usa `python scripts\reel.py`.
 
 ## En Codex
 
