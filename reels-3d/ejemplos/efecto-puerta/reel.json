@@ -1,0 +1,23 @@
+{
+  "titulo": "El efecto puerta",
+  "voz": { "id": "es-US-PalomaNeural", "velocidad": 8 },
+  "escenas": [
+    { "id": "gancho", "texto": "Entras a la cocina y... ¿a qué venía yo?", "resaltar": ["qué"], "sfx": [["pasos", 0], ["error", "qué", 0.7]] },
+    { "id": "nombre", "texto": "Tranquilo, le pasa a muchísima gente. Y hasta tiene nombre: el efecto puerta.", "sfx": [["pop", "gente"], ["puerta", "puerta", 0.8]] },
+    { "id": "prueba", "texto": "Lo probaron así: la gente llevaba un objeto de una mesa a otra.", "transicion": "barrido", "sfx": [["pop", "objeto"], ["pasos", "mesa", 0.8]] },
+    { "id": "cruce", "texto": "Todos caminaban lo mismo. Pero si en el camino cruzaban una puerta, fallaban más al recordar qué llevaban.", "resaltar": ["puerta"], "sfx": [["pasos", 0.2, 0.7], ["puerta", "puerta", 0.8], ["error", "fallaban", 0.8]] },
+    { "id": "escenas", "texto": "La idea es que tu cerebro guarda la vida por escenas. Cruzas una puerta: cierra una, y abre otra.", "transicion": "barrido", "sfx": [["pop", "cerebro"], ["whoosh", "escenas"], ["puerta", "cierra", 0.7], ["brillo", "abre"]] },
+    { "id": "volver", "texto": "¿Y si te devuelves? En esa prueba, volver al primer cuarto no ayudó.", "sfx": [["pasos", "devuelves", 0.8], ["error", "no"]] },
+    { "id": "pero", "texto": "Pero ojo: en 2021 otro equipo lo repitió, y casi nunca pasó.", "transicion": "corte", "resaltar": ["2021"], "sfx": [["golpe", "ojo"], ["tic", "2021"], ["sello", "nunca", 0.8]] },
+    { "id": "cargada", "texto": "Solo apareció cuando la gente ya tenía la cabeza cargada.", "resaltar": ["cargada"], "sfx": [["conteo", "cabeza"], ["golpe", "cargada"]] },
+    { "id": "culpa", "texto": "O sea: la puerta no te borra la memoria. Te agarra cuando vas pensando en mil cosas.", "sfx": [["pop", "puerta"], ["subida", "pensando", 0.7]] },
+    { "id": "truco", "texto": "Prueba esto: antes de cruzar, dilo en voz alta. Voy por las llaves.", "transicion": "barrido", "resaltar": ["llaves"], "sfx": [["ding", "esto"], ["brillo", "llaves"]] },
+    { "id": "final", "texto": "Y mándaselo al que abre la nevera, y se queda mirando.", "sfx": [["notifica", 0.2], ["puerta", "abre", 0.7], ["latido", "mirando"]] }
+  ],
+  "caption": "No es tu memoria... bueno, un poquito sí. 🚪🧠\n¿Qué es lo que más se te olvida al cruzar una puerta?",
+  "hashtags": ["memoria", "psicologia", "sabiasque", "cerebro", "curiosidades"],
+  "fuentes": [
+    { "dato": "Peor memoria tras cruzar una puerta que al caminar la misma distancia; cuartos reales y virtuales; volver al primer cuarto no ayudó (Radvansky y otros, 2011)", "url": "https://www.bps.org.uk/research-digest/how-walking-through-doorway-increases-forgetting" },
+    { "dato": "Repetición de 2021 sin efecto general; solo un experimento mostró problemas al cruzar puertas con la memoria cargada (McFadyen y otros, BMC Psychology)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7938580/" }
+  ]
+}

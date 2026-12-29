@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reel-completo-sin-preguntas
+expected_outcome: |
+  Un MP4 vertical de 45 a 65 s con voz mexicana de mujer, con caption y fuentes reales, sin pausas para pedir aprobación.

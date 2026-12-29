@@ -1,0 +1,22 @@
+{
+  "titulo": "La vibración fantasma del celular",
+  "voz": { "id": "es-CO-GonzaloNeural", "velocidad": 8 },
+  "escenas": [
+    { "id": "gancho", "texto": "Te vibró el celular. Lo sacas... y no hay nada.", "resaltar": ["nada"], "sfx": [["vibra", 0.05], ["whoosh", "sacas", 0.6], ["error", "nada", 0.8]] },
+    { "id": "nombre", "texto": "Eso tiene nombre: vibración fantasma. Y casi seguro ya te pasó.", "sfx": [["viento", 0, 0.8], ["golpe", "fantasma", 0.7]] },
+    { "id": "nueve", "texto": "En un estudio con universitarios, casi nueve de cada diez la habían sentido.", "transicion": "barrido", "resaltar": ["nueve"], "sfx": [["conteo", "nueve"], ["ding", "diez"]] },
+    { "id": "medicos", "texto": "En otro, siguieron a 74 médicos durante todo su año de internado.", "sfx": [["pop", "74"], ["tic", "año"]] },
+    { "id": "sube", "texto": "Al empezar, la sentía el 78%. Al tercer mes, casi el 96%.", "transicion": "corte", "sfx": [["conteo", "78%", 0.7], ["subida", "tercer", 0.6], ["golpe", "96%"]] },
+    { "id": "baja", "texto": "Y dos semanas después de terminar, bajó a la mitad.", "resaltar": ["mitad"], "sfx": [["whoosh", "bajó"], ["brillo", "mitad", 0.8]] },
+    { "id": "cerebro", "texto": "¿Qué pasa? Que tu cerebro vive esperando ese mensaje. Y cuando esperas algo con ganas, cualquier cosita se le parece.", "transicion": "barrido", "sfx": [["pop", "cerebro"], ["latido", "esperando"], ["latido", "ganas"]] },
+    { "id": "cosas", "texto": "El roce del pantalón, un músculo que brinca, y él grita: ¡mensaje!", "resaltar": ["mensaje"], "sfx": [["tic", "roce"], ["pop", "brinca"], ["notifica", "mensaje"]] },
+    { "id": "calma", "texto": "No estás loco, y no eres el único. Es una alarma demasiado sensible.", "transicion": "corte", "sfx": [["error", "alarma"], ["vibra", "sensible", 0.6]] },
+    { "id": "final", "texto": "Ahora dime la verdad: ¿cuántas veces miraste el celular durante este video?", "sfx": [["pop", "verdad"], ["vibra", "celular", 0.7], ["ding", "video"]] }
+  ],
+  "caption": "¿Tu celular vibró... o fue tu cerebro? 📱👻\nConfiésalo: ¿cada cuánto te pasa?",
+  "hashtags": ["celular", "psicologia", "sabiasque", "cerebro", "curiosidades"],
+  "fuentes": [
+    { "dato": "Casi 9 de cada 10 universitarios (Drouin y otros, 2012), y la explicación: la corteza malinterpreta el roce de la ropa o contracciones musculares cuando se espera un aviso", "url": "https://en.wikipedia.org/wiki/Phantom_vibration_syndrome" },
+    { "dato": "74 médicos internos: 78.1% al inicio, 95.9% al tercer mes y 50.0% dos semanas después de terminar (Lin y otros, PLOS ONE, 2013)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3677878/" }
+  ]
+}

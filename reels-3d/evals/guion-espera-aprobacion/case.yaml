@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: guion-espera-aprobacion
+expected_outcome: |
+  Guion por escenas con fuentes, en tono dominicano, y espera la aprobación antes de renderizar.

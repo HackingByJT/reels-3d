@@ -1,0 +1,23 @@
+{
+  "titulo": "El tapón fantasma",
+  "voz": { "id": "es-DO-RamonaNeural", "velocidad": 14 },
+  "escenas": [
+    { "id": "gancho", "texto": "Media hora en un tapón... y cuando llegas al frente, no había nada.", "resaltar": ["nada"], "sfx": [["bocina", 0.1], ["bocina", "tapón", 0.7], ["error", "nada", 0.8]] },
+    { "id": "quien", "texto": "Ni choque, ni policía, ni hoyo. Entonces, ¿quién lo causó?", "sfx": [["tic", "choque"], ["tic", "policía"], ["tic", "hoyo"], ["golpe", "quién", 0.7]] },
+    { "id": "pista", "texto": "En Japón lo probaron. Metieron 22 carros en una pista redonda, y les pidieron ir todos a 30 kilómetros por hora.", "transicion": "barrido", "sfx": [["ding", "Japón", 0.6], ["conteo", "22"], ["motor", "ir", 0.6], ["pop", "30"]] },
+    { "id": "facil", "texto": "Facilito, ¿verdad? Sin semáforos, sin cruces, sin nada.", "sfx": [["pop", "semáforos"], ["pop", "cruces"], ["pop", "nada"]] },
+    { "id": "frena", "texto": "Pero uno bajó un chin la velocidad. El de atrás frenó un poco más. Y el otro, más.", "transicion": "corte", "sfx": [["freno", "bajó", 0.5], ["freno", "frenó", 0.8], ["freno", "otro"]] },
+    { "id": "ola", "texto": "Esa frenadita viajó hacia atrás como una ola, hasta que hubo carros parados por completo.", "resaltar": ["ola"], "sfx": [["subida", "viajó"], ["bocina", "parados"]] },
+    { "id": "nombre", "texto": "Eso es un tapón fantasma: aparece cuando hay muchos carros, y todos van muy pegados.", "transicion": "barrido", "sfx": [["viento", 0], ["golpe", "fantasma"], ["pop", "pegados"]] },
+    { "id": "culpa", "texto": "O sea, no lo causó un accidente. Lo hicimos entre todos, frenando.", "resaltar": ["todos"], "sfx": [["sello", "accidente", 0.7], ["golpe", "todos", 0.7]] },
+    { "id": "ayuda", "texto": "¿Y se puede deshacer? En otro experimento, con más de 20 carros, bastó controlar la velocidad de uno solo para calmar la ola.", "transicion": "barrido", "sfx": [["ding", "deshacer", 0.7], ["pop", "uno"], ["brillo", "calmar"]] },
+    { "id": "tu", "texto": "Así que sé ese carro: deja espacio, y ve parejito.", "sfx": [["ding", "ese"], ["pop", "espacio"], ["pop", "parejito"]] },
+    { "id": "final", "texto": "Y mándaselo al que se te pega atrás en la autopista.", "sfx": [["notifica", 0.2], ["bocina", "pega"]] }
+  ],
+  "caption": "El tapón no siempre tiene culpable... a veces somos todos. 🚗💨\n¿Cuál es el peor tapón de tu ciudad?",
+  "hashtags": ["tapon", "trafico", "sabiasque", "ciencia", "republicadominicana"],
+  "fuentes": [
+    { "dato": "22 carros, pista circular de 230 m, 30 km/h; pequeñas variaciones que se acumulan y terminan en paradas (Sugiyama y otros, New Journal of Physics, 2008)", "url": "https://www.eurekalert.org/news-releases/677375" },
+    { "dato": "Con más de 20 vehículos, controlar la velocidad de uno solo calmó las ondas de frenado (el carro controlado era autónomo)", "url": "https://arxiv.org/abs/1705.01693" }
+  ]
+}

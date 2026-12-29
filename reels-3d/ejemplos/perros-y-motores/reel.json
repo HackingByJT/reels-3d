@@ -1,0 +1,31 @@
+{
+  "titulo": "Por qué los perros persiguen a los motores",
+  "voz": { "id": "es-DO-EmilioNeural", "velocidad": 10 },
+  "escenas": [
+    { "id": "gancho", "texto": "¿Por qué los perros persiguen a los motores como si les debieran dinero?", "resaltar": ["motores"],
+      "sfx": [["motor", 0], ["ladrido", "persiguen"], ["sello", "dinero", 0.7]] },
+    { "id": "calle", "texto": "Tú vas tranquilo en tu motor, y de la nada te sale un perro a to' lo que da.", "transicion": "barrido",
+      "sfx": [["motor", 0.2, 0.6], ["ladrido", "perro"], ["golpe", "sale", 0.7]] },
+    { "id": "odio", "texto": "Pero oye: no es que te odia.", "transicion": "corte", "resaltar": ["odia"], "sfx": [["pop", 0.1], ["sello", "odia"]] },
+    { "id": "instinto", "texto": "Cuando algo le pasa rápido y haciendo ruido, al perro se le prende el instinto de presa.", "resaltar": ["presa"],
+      "sfx": [["pasa", "pasa"], ["ding", "prende"], ["pop", "instinto"]] },
+    { "id": "cadena", "texto": "Es una cadena vieja: ver, acechar, perseguir y agarrar.", "transicion": "barrido",
+      "sfx": [["pop", "ver"], ["pop", "acechar"], ["pop", "perseguir"], ["golpe", "agarrar"]] },
+    { "id": "checklist", "texto": "Y tu motor lo tiene todo: se mueve, suena... y se va huyendo.",
+      "sfx": [["tic", "mueve"], ["tic", "suena"], ["motor", "va", 0.8]] },
+    { "id": "pastor", "texto": "Los de pastoreo son peores: los criaron para estar pendientes de todo lo que se mueve.", "transicion": "barrido",
+      "resaltar": ["pastoreo"], "sfx": [["brillo", "pendientes"], ["whoosh", "mueve"]] },
+    { "id": "razas", "texto": "Pero no es cosa de una raza: cualquier perro lo puede hacer.", "sfx": [["ladrido", "cualquier", 0.8]] },
+    { "id": "peligro", "texto": "El problema es que un motor no es un conejo. Ahí se puede matar él, o te puedes caer tú.", "transicion": "corte",
+      "sfx": [["error", "problema"], ["freno", "matar"], ["golpe", "caer"]] },
+    { "id": "solucion", "texto": "Si el perro es tuyo, no le des golpe. Correa cerca de la calle, y un premio cada vez que pase un motor y él se quede tranquilo.", "transicion": "barrido",
+      "resaltar": ["Correa", "premio"], "sfx": [["error", "golpe", 0.7], ["pop", "Correa"], ["pop", "premio"], ["pasa", "pase", 0.7], ["ding", "tranquilo"]] },
+    { "id": "final", "texto": "Mándaselo al pana que sube los pies cada vez que ve un perro.", "sfx": [["notifica", 0.15], ["ladrido", "perro", 0.6]] }
+  ],
+  "caption": "No te odia: tu motor le prende el instinto. 🐕🏍️\n¿A ti cuál perro te tiene fichado en el barrio?",
+  "hashtags": ["perros", "motores", "sabiasque", "curiosidades", "republicadominicana"],
+  "fuentes": [
+    { "dato": "El movimiento rápido y repentino despierta el instinto de presa; las razas de pastoreo tienen vista entrenada; no se limita a una raza; correa y premio, sin castigo", "url": "https://www.akc.org/expert-advice/training/prevent-dog-chasing-cars/" },
+    { "dato": "Secuencia de caza: ver, acechar, perseguir, agarrar", "url": "https://www.dogster.com/dog-health-care/prey-drive-in-dogs/" }
+  ]
+}
