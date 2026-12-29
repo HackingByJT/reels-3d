@@ -48,7 +48,7 @@ function detalle(t) {
   if (t.trabajando) return [...cab, h('ul', { className: 'pasos' }, h('li', { className: 'pulso' }, (t.ahora || 'Trabajando') + (t.faltan && t.progreso != null ? `, faltan unos ${t.faltan > 90 ? Math.round(t.faltan / 60) + ' minutos' : t.faltan + ' segundos'}` : '')), [...t.pasos].reverse().slice(1, 7).map((p) => h('li', {}, p))), h('div', { className: 'fila' }, h('button', { onclick: accion(() => hace(t, 'detener')) }, 'Detener'), h('span', { className: 'tenue' }, 'Puedes cerrar esta pestaña, pero no la ventana negra.')), laminas(t), extra];
   if (t.fase === 'aprobar') {
     const pal = g.escenas.reduce((n, e) => n + (borrador[t.id]?.textos?.[e.id] ?? e.texto).trim().split(/\s+/).length, 0);
-    return [...cab, h('p', { className: 'tenue' }, `Lee el guion en voz alta y corrige lo que quieras. Tiene ${pal} palabras, unos ${Math.round(pal / 3.3 + 4)} segundos.`),
+    return [...cab, h('p', { className: 'tenue' }, `Lee el guion en voz alta y corrige lo que quieras. Tiene ${pal} palabras, unos ${Math.round(t.dur && t.palabras ? (t.dur * pal) / t.palabras : pal / 3 + 4)} segundos.`),
       h('ol', { className: 'guion' }, g.escenas.map((e) => h('li', {}, h('textarea', { rows: Math.ceil(e.texto.length / 62), 'aria-label': 'Escena ' + e.id, value: borrador[t.id]?.textos?.[e.id] ?? e.texto, oninput: (ev) => (((borrador[t.id] ||= {}).textos ||= {})[e.id] = ev.target.value) }), e.visual && h('small', {}, 'Se ve: ' + e.visual)))),
       fuentes(g), h('div', { className: 'fila' }, h('button', { className: 'fuerte', onclick: accion(async () => { await hace(t, 'aprobar', { textos: borrador[t.id]?.textos }); delete borrador[t.id]; }) }, 'Aprobar y hacer el video')), cambio(t, 'Que el gancho sea más gracioso', 'Reescribir'), extra];
   }

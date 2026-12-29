@@ -32,7 +32,7 @@ label > span, legend { display: block; font-weight: 700; margin-bottom: 8px } fi
 .guion { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px } .guion li { display: grid; gap: 4px } .guion textarea { min-height: 0; font-size: 1.12rem; line-height: 1.4; border-color: transparent; background: var(--calle); field-sizing: content } .guion small { color: var(--tenue); padding-left: 16px }
 .fuentes { margin: 0; padding-left: 20px; display: grid; gap: 8px } .fuentes a { overflow-wrap: anywhere }
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: var(--tenue); font-size: .95rem } .pasos li { overflow-wrap: anywhere } .pasos li:first-child { color: var(--papel); font-weight: 700; font-size: 1.15rem }
-.caption { white-space: pre-line; background: var(--calle); border-radius: 12px; padding: 16px 18px } .laminas { display: grid; gap: 10px } .laminas img { width: 100%; border-radius: 10px }
+.caption { white-space: pre-line; background: var(--calle); border-radius: 12px; padding: 16px 18px } .laminas { display: grid; gap: 10px } .laminas img { max-width: 100%; border-radius: 10px }
 
 /* El teléfono es la pieza central: siempre enseña cómo va el video */
 aside { position: sticky; top: 20px } #telefono { background: #8f7cd0; border: 6px solid var(--tinta); border-radius: 44px; padding: 12px; box-shadow: 10px 12px 0 var(--tinta) } #pantalla { position: relative; aspect-ratio: 9/16; border-radius: 26px; overflow: hidden; background: linear-gradient(#271a5c, #7c3278 62%, #ee9359); display: grid; place-items: center; text-align: center }

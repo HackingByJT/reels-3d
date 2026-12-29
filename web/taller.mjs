@@ -48,7 +48,13 @@ async function revisaGuion(t, senal) {
   try { const r = lee(f); if (!Array.isArray(r.escenas) || !r.escenas.length) return 'reel.json no tiene escenas.'; if (r.escenas.some((e) => !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(e.id || ''))) return 'Los id de escena deben ser una palabra sin espacios, tildes ni guiones.'; sellaVoz(t); } catch (e) { return 'reel.json no es JSON válido: ' + e.message; }
   // escenas.js viejo no debe estorbar: aquí solo importa el guion
   const js = path.join(carpeta(t), 'escenas.js'), ap = js + '.aparte'; if (fs.existsSync(js)) fs.renameSync(js, ap);
-  try { return salida(await reel(['validar', carpeta(t)], { senal })).split(/\r?\n/).filter((l) => /^\s*(✘|!|ERROR)/.test(l)).join('\n'); } finally { if (fs.existsSync(ap)) fs.renameSync(ap, js); }
+  try {
+    const v = salida(await reel(['validar', carpeta(t)], { senal })).split(/\r?\n/).filter((l) => /^\s*(✘|!|ERROR)/.test(l) && !/saldría de/.test(l)); if (v.some((l) => /✘|ERROR/.test(l))) return v.join('\n');
+    // la duración se mide con la voz de verdad, no contando palabras
+    anota(t, 'Mide cuánto dura con la voz'); const r = await reel(['voz', carpeta(t)], { senal }); if (r.codigo) throw new Error(errores(r)); const { dur } = lee(path.join(carpeta(t), 'build/linea_tiempo.json')), pal = lee(f).escenas.reduce((n, e) => n + e.texto.split(/\s+/).length, 0); guarda(t, { dur, palabras: pal });
+    if (dur < 45 || dur > 65) v.push(`! Con la voz elegida dura ${Math.round(dur)} segundos y debe durar entre 45 y 65. ${dur > 65 ? `Quita unas ${Math.ceil(pal * (1 - 60 / dur))} palabras: acorta frases o elimina la escena más floja, sin perder el dato principal` : `Agrega unas ${Math.ceil(pal * (52 / dur - 1))} palabras con otro dato que tenga fuente`}.`);
+    return v.join('\n');
+  } finally { if (fs.existsSync(ap)) fs.renameSync(ap, js); }
 }
 async function pulirGuion(t, senal) {
   for (let i = 0; i < 3; i++) { const a = await revisaGuion(t, senal); if (!a) return; if (i === 2) { if (/✘|ERROR|No escribiste|no es JSON|no tiene|Los id/.test(a)) throw new Error('El guion quedó con errores:\n' + a); return; } anota(t, 'Ajusta el guion'); await turno(t, I.arreglarGuion(a), { investigar: true }, senal); }
