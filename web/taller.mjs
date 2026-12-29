@@ -13,7 +13,7 @@ export async function ajustes(cambios) { const a = cambios ? Object.entries(camb
 fs.mkdirSync(VIDEOS, { recursive: true });
 for (const d of fs.readdirSync(VIDEOS)) try { const t = lee(path.join(VIDEOS, d, 'trabajo.json')); if (t.id !== d) continue; if (t.trabajando) Object.assign(t, { trabajando: false, error: 'La web se cerró a mitad del trabajo. Toca Continuar para seguir donde iba.' }); trabajos.set(d, t); } catch {}
 function guarda(t, c = {}) { Object.assign(t, c); fs.writeFileSync(path.join(carpeta(t), 'trabajo.json'), JSON.stringify(t, null, 1)); eventos.emit('cambio', vista(t)); }
-const anota = (t, m) => { if (t.pasos.at(-1) === m) return; t.pasos = [...t.pasos.slice(-39), m]; guarda(t, { ahora: m }); };
+const anota = (t, m) => { if (t.pasos.at(-1) === m) return; t.pasos = [...t.pasos.slice(-39), m]; guarda(t, { ahora: m, desde: Date.now() }); };
 export function vista(t) {
   let g = null; try { const r = lee(path.join(carpeta(t), 'reel.json')); if (t.guionListo) g = { titulo: r.titulo, escenas: r.escenas.map((e) => ({ id: e.id, texto: e.texto, visual: e.visual || '' })), caption: r.caption || '', hashtags: r.hashtags || [], fuentes: (r.fuentes || []).map((f) => (typeof f === 'string' ? { dato: f, url: '' } : f)) }; } catch {}
   const { sesion, ...v } = t; return { ...v, guion: g, laminas: laminas(t).map((f) => ({ n: path.basename(f), v: Math.round(fs.statSync(f).mtimeMs) })) };

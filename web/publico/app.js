@@ -45,7 +45,7 @@ function detalle(t) {
   const g = t.guion, extra = h('div', { className: 'fila tenue chico' }, `${E.motores[t.motor]?.nombre || t.motor}, voz de ${t.genero}, acento ${t.acento}`, t.costo ? h('span', {}, `DeepSeek ha gastado unos $${t.costo < .01 ? '0.01' : t.costo.toFixed(2)} como máximo`) : null, h('button', { className: 'suave', onclick: accion(async () => { if (confirm('¿Borrar este video y todos sus archivos? No se puede recuperar.')) { await hace(t, 'borrar'); ve(null); } }) }, 'Borrar'));
   const cab = [h('h1', {}, g?.titulo || t.idea), camino(t)];
   if (t.error) return [...cab, h('div', { className: 'arreglo' }, h('p', {}, t.error), h('div', { className: 'fila' }, h('button', { className: 'fuerte', onclick: accion(() => hace(t, 'continuar')) }, 'Continuar'))), laminas(t), extra];
-  if (t.trabajando) return [...cab, h('ul', { className: 'pasos' }, h('li', { className: 'pulso' }, (t.ahora || 'Trabajando') + (t.faltan && t.progreso != null ? `, faltan unos ${t.faltan > 90 ? Math.round(t.faltan / 60) + ' minutos' : t.faltan + ' segundos'}` : '')), [...t.pasos].reverse().slice(1, 7).map((p) => h('li', {}, p))), h('div', { className: 'fila' }, h('button', { onclick: accion(() => hace(t, 'detener')) }, 'Detener'), h('span', { className: 'tenue' }, 'Puedes cerrar esta pestaña, pero no la ventana negra.')), laminas(t), extra];
+  if (t.trabajando) return [...cab, h('ul', { className: 'pasos' }, h('li', { className: 'pulso' }, (t.ahora || 'Trabajando') + (t.faltan && t.progreso != null ? `, faltan unos ${t.faltan > 90 ? Math.round(t.faltan / 60) + ' minutos' : t.faltan + ' segundos'}` : ''), t.progreso == null && h('span', { className: 'reloj', id: 'd' + (t.desde || 0) }, lleva(t.desde))), [...t.pasos].reverse().slice(1, 7).map((p) => h('li', {}, p))), h('div', { className: 'fila' }, h('button', { onclick: accion(() => hace(t, 'detener')) }, 'Detener'), h('span', { className: 'tenue' }, 'Puedes cerrar esta pestaña, pero no la ventana negra.')), laminas(t), extra];
   if (t.fase === 'aprobar') {
     const pal = g.escenas.reduce((n, e) => n + (borrador[t.id]?.textos?.[e.id] ?? e.texto).trim().split(/\s+/).length, 0);
     return [...cab, h('p', { className: 'tenue' }, `Lee el guion en voz alta y corrige lo que quieras. Tiene ${pal} palabras, unos ${Math.round(t.dur && t.palabras ? (t.dur * pal) / t.palabras : pal / 3 + 4)} segundos.`),
@@ -65,6 +65,9 @@ function telefono(t) {
   if (t.progreso != null) return [fondo, h('div', { className: 'carga', style: `height:${t.progreso}%` }), h('div', { className: 'por' }, t.progreso + '%')];
   return [fondo || h('div', { className: 'dice' + (t.trabajando ? ' pulso' : '') }, t.guion?.escenas[0].texto || t.idea)];
 }
+// escribir las escenas toma varios minutos sin novedades: que se note que sigue vivo
+const lleva = (d) => { const m = Math.floor((Date.now() - d) / 60000); return d && m >= 1 ? ` (lleva ${m} min)` : ''; };
+setInterval(() => document.querySelectorAll('.reloj').forEach((e) => { e.textContent = lleva(+e.id.slice(1)); }), 10000);
 function galeria() { return E.trabajos.length ? [h('h2', {}, 'Tus videos'), h('div', { className: 'tiras' }, actual && h('button', { onclick: () => ve(null) }, 'Hacer uno nuevo'), E.trabajos.map((t) => h('button', { 'aria-current': t.id === actual, onclick: () => ve(t.id) }, t.guion?.titulo || t.idea.slice(0, 70), h('small', {}, t.error ? 'Detenido' : t.trabajando ? t.ahora || 'Trabajando' : t.fase === 'aprobar' ? 'Espera tu visto bueno' : 'Listo'))))] : []; }
 
 // ---------- ajustes ----------
