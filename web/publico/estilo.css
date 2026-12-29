@@ -1,0 +1,48 @@
+@font-face { font-family: Figtree; src: url(/figtree-500.woff2) format('woff2'); font-weight: 300 600; font-display: swap }
+@font-face { font-family: Figtree; src: url(/figtree-800.woff2) format('woff2'); font-weight: 700 800; font-display: swap }
+@font-face { font-family: Figtree; src: url(/figtree-900.woff2) format('woff2'); font-weight: 900; font-display: swap }
+:root {
+  --noche: #17102e; --calle: #241a45; --acera: #35285f; --tinta: #0c0720; --papel: #f4efff; --tenue: #b9acdf;
+  --ventana: #ffd35c; --loro: #35c274; --rosa: #ff6aa8; --alerta: #ff8f70;
+  color-scheme: dark; font: 500 17px/1.5 Figtree, system-ui, sans-serif; background: var(--noche); color: var(--papel)
+}
+* { box-sizing: border-box } body { margin: 0; min-height: 100vh } [hidden] { display: none !important }
+h1, h2, h3, p { margin: 0 } h1 { font-size: 2.6rem; line-height: 1.05; font-weight: 900; letter-spacing: -.03em; text-wrap: balance } h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em }
+a { color: var(--ventana) } img { display: block }
+:focus-visible { outline: 3px solid var(--ventana); outline-offset: 3px }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px }
+.marca { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 900; font-size: 1.4rem; letter-spacing: -.03em }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 64px; max-width: 1180px; margin: 0 auto; padding: 12px 40px 48px; align-items: start }
+#trabajo { display: grid; gap: 28px } .fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: center } .tenue { color: var(--tenue) } .chico { font-size: .9rem }
+
+button, select, input, textarea { font: inherit; color: inherit }
+button { border: 0; border-radius: 12px; padding: 11px 20px; font-weight: 700; cursor: pointer; background: var(--acera) } button:hover { background: #45367a } button:disabled { opacity: .5; cursor: default }
+button.fuerte { background: var(--ventana); color: var(--tinta); font-size: 1.1rem; padding: 14px 28px; box-shadow: 0 5px 0 #b98912 } button.fuerte:hover:not(:disabled) { background: #ffdf85 } button.fuerte:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #b98912 }
+button.suave { background: none; color: var(--tenue); padding: 8px 12px } button.suave:hover { color: var(--papel); background: var(--calle) }
+textarea, input[type=text], input[type=password], input[type=number], select { width: 100%; background: var(--calle); border: 2px solid var(--acera); border-radius: 12px; padding: 12px 14px } textarea { resize: vertical } textarea:focus, input:focus, select:focus { border-color: var(--ventana); outline: 0 } ::placeholder { color: #8f80bd }
+label > span, legend { display: block; font-weight: 700; margin-bottom: 8px } fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+#idea { font-size: 1.45rem; line-height: 1.35; font-weight: 500; padding: 20px 22px; min-height: 132px; border-radius: 18px }
+
+.motores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px } .motores label { position: relative; display: block; padding: 14px 16px; background: var(--calle); border: 2px solid var(--acera); border-radius: 14px; cursor: pointer }
+.motores input { position: absolute; opacity: 0 } .motores label:has(:checked) { border-color: var(--ventana); background: #2f2259 } .motores label:has(:focus-visible) { outline: 3px solid var(--ventana); outline-offset: 3px } .motores b { display: block; font-weight: 800; font-size: 1.1rem } .motores small { color: var(--tenue); font-size: .86rem; line-height: 1.35; display: block } .motores .falta small { color: var(--alerta) }
+.voces { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end }
+.arreglo { background: var(--calle); border-left: 5px solid var(--alerta); border-radius: 0 12px 12px 0; padding: 16px 18px; display: grid; gap: 12px } .arreglo p { white-space: pre-line; overflow-wrap: anywhere } code { background: var(--tinta); border-radius: 6px; padding: 3px 8px; font-size: .9em; overflow-wrap: anywhere }
+
+.camino { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0 } .camino li { flex: 1; padding-top: 10px; border-top: 5px solid var(--acera); color: var(--tenue); font-weight: 700; font-size: .92rem } .camino .hecho { border-color: var(--loro) } .camino .ahora { border-color: var(--ventana); color: var(--papel) }
+.guion { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px } .guion li { display: grid; gap: 4px } .guion textarea { min-height: 0; font-size: 1.12rem; line-height: 1.4; border-color: transparent; background: var(--calle); field-sizing: content } .guion small { color: var(--tenue); padding-left: 16px }
+.fuentes { margin: 0; padding-left: 20px; display: grid; gap: 8px } .fuentes a { overflow-wrap: anywhere }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: var(--tenue); font-size: .95rem } .pasos li { overflow-wrap: anywhere } .pasos li:first-child { color: var(--papel); font-weight: 700; font-size: 1.15rem }
+.caption { white-space: pre-line; background: var(--calle); border-radius: 12px; padding: 16px 18px } .laminas { display: grid; gap: 10px } .laminas img { width: 100%; border-radius: 10px }
+
+/* El teléfono es la pieza central: siempre enseña cómo va el video */
+aside { position: sticky; top: 20px } #telefono { background: #8f7cd0; border: 6px solid var(--tinta); border-radius: 44px; padding: 12px; box-shadow: 10px 12px 0 var(--tinta) } #pantalla { position: relative; aspect-ratio: 9/16; border-radius: 26px; overflow: hidden; background: linear-gradient(#271a5c, #7c3278 62%, #ee9359); display: grid; place-items: center; text-align: center }
+#pantalla > img, #pantalla > video { width: 100%; height: 100%; object-fit: cover } #pantalla .dice { padding: 24px; font-weight: 800; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; text-shadow: 0 2px 0 var(--tinta) } #pantalla .carga { position: absolute; inset: auto 0 0; background: var(--ventana); opacity: .92; transition: height .6s } #pantalla .por { position: absolute; font-weight: 900; font-size: 4.2rem; letter-spacing: -.04em; text-shadow: 0 4px 0 var(--tinta) }
+#pantalla .lamina { position: absolute; inset: 0; background-repeat: no-repeat }
+.pulso { animation: pulso 2.4s ease-in-out infinite } @keyframes pulso { 50% { opacity: .55 } }
+
+#galeria { max-width: 1180px; margin: 0 auto; padding: 0 40px 64px } #galeria h2 { margin-bottom: 14px } .tiras { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px } .tiras button { text-align: left; background: var(--calle); padding: 14px 16px; display: grid; gap: 2px; align-content: start; font-weight: 700 } .tiras button:hover, .tiras [aria-current=true] { background: var(--acera) } .tiras small { color: var(--tenue); font-weight: 500 }
+dialog { border: 0; border-radius: 22px; background: var(--noche); color: inherit; width: min(620px, calc(100vw - 32px)); padding: 32px; box-shadow: 0 0 0 6px var(--tinta) } dialog::backdrop { background: rgb(12 7 32 / .75) } dialog form, dialog > div { display: grid; gap: 22px } dialog .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px } .cuenta { display: flex; justify-content: space-between; gap: 16px; align-items: center }
+#aviso { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--papel); color: var(--tinta); font-weight: 600; border-radius: 12px; padding: 14px 20px; max-width: min(560px, calc(100vw - 32px)); white-space: pre-line; z-index: 9 }
+@media (max-width: 900px) { header, main, #galeria { padding-left: 20px; padding-right: 20px } main { grid-template-columns: minmax(0, 1fr); gap: 36px } aside { position: static } #telefono { max-width: 280px; margin: 0 auto } h1 { font-size: 2.1rem } }
+@media (max-width: 560px) { .motores, .voces, dialog .dos { grid-template-columns: 1fr } .camino li { font-size: .8rem } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

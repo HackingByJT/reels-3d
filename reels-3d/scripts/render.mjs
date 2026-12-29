@@ -14,6 +14,7 @@ const srv = http.createServer((q, r) => {
 async function obrero(escala = 1) {
   const b = await abrir(), p = await b.newPage({ viewport: { width: 540, height: 960 } }), err = []; p.on('pageerror', (e) => err.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text() + m.location().url)) err.push(m.text()); });
   const falla = (e) => { const donde = (String(e.stack + e.message).match(/escenas\.js:\d+:\d+/) || [''])[0], d = [...new Set([e.message.split('\n    at')[0] + (donde && `  (${donde})`), ...err])].join('\n  '); return new Error(d); };
+  await p.route('**/*', (r) => (/^(data|blob):/.test(r.request().url()) || r.request().url().startsWith(URL0) ? r.continue() : r.abort()));  // las escenas no salen a internet
   try { await p.goto(URL0); await p.waitForFunction(() => window.lista, null, { timeout: 30000 }); const info = await p.evaluate((e) => window.preparar({ escala: e }), escala); return { b, p, info, foto: async (t, c) => { try { const r = Buffer.from(await p.evaluate(([t, c]) => window.cuadro(t, c), [t, c]), 'base64'); if (err.length) throw new Error('error de WebGL'); return r; } catch (e) { throw falla(e); } } }; } catch (e) { await b.close(); throw falla(e); }
 }
 const salir = (c, m) => { if (m) console.error(m); srv.close(); process.exit(c); };
@@ -36,6 +37,6 @@ try {
     } await o.b.close();
   }));
   if (hechos < todos.length) salir(3, `PAUSA: ${hechos}/${todos.length} trozos listos. Repite la misma orden para continuar.`);
-  fs.writeFileSync(path.join(dir, 'lista.txt'), todos.map((i) => `file '${nom(i).replace(/'/g, "'\\''")}'`).join('\n'));
+  fs.writeFileSync(path.join(dir, 'lista.txt'), todos.map((i) => `file '${nom(i).replaceAll('\\', '/').replace(/'/g, "'\\''")}'`).join('\n'));
   await new Promise((k, m) => spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'lista.txt'), '-c', 'copy', A.salida], { stdio: 'inherit' }).on('close', (c) => (c ? m(new Error('no pude unir los trozos')) : k()))); console.log(`Video dibujado en ${Math.round(seg())} s`); salir(0);
 } catch (e) { salir(1, 'ERROR: ' + e.message); }

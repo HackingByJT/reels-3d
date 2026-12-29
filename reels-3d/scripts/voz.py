@@ -63,6 +63,10 @@ def edge(texto, v):
         except Exception as e:
             if i == 2: raise SinVoz(f"edge: {type(e).__name__}: {str(e)[:160]}")
     f = HOGAR / f"tmp{os.getpid()}.mp3"; f.write_bytes(b); a = decodifica(f); f.unlink(); return a, m
+def muestra(voz, salida):
+    try: a, _ = edge("¿Sabías que tu perro no odia los motores? Te lo explico en un minuto.", {"id": voz})
+    except SinVoz as e: print(f"ERROR: {e}"); sys.exit(1)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "64k", str(salida)], input=a.tobytes(), check=True)
 INCLUIDA = "es_MX-ald-medium"  # viene en la skill: siempre hay voz, aunque la red esté cerrada
 def baja_piper(n):
     if n == INCLUIDA: return Path(__file__).resolve().parent.parent / "voces" / f"{n}.onnx"
@@ -102,7 +106,7 @@ def propia(archivo, escenas):
     return a, pal, [len(w) for w in ws]
 
 def generar(proy, reel, cfg, motor=None):
-    v = {**cfg["voz"], **(reel.get("voz") or {}), "acento": cfg.get("acento")}; motor = motor or v.get("motor", "edge"); b = proy / "build"; (b / "voz").mkdir(parents=True, exist_ok=True); L, pista, t, usado = [], [], 0.12, motor
+    v = {"acento": cfg.get("acento"), **cfg["voz"], **(reel.get("voz") or {})}; motor = motor or v.get("motor", "edge"); b = proy / "build"; (b / "voz").mkdir(parents=True, exist_ok=True); L, pista, t, usado = [], [], 0.12, motor
     E = reel["escenas"]; res = lambda e: {norma(x) for r in e.get("resaltar", []) for x in r.split()}
     if motor == "propia":
         arch = next((p for p in [proy / v.get("archivo", "voz.mp3"), *proy.glob("voz.*")] if p.exists() and p.suffix != ".json"), None)
@@ -139,9 +143,10 @@ def generar(proy, reel, cfg, motor=None):
         e["ini"], e["fin"] = round(e["ini"], 3), round(e["fin"], 3)
         for w in e["palabras"]: w["ini"], w["fin"] = round(w["ini"], 3), round(w["fin"], 3)
     if cierre: L[-1]["fin"] = round(finvoz + 0.3, 3)
-    linea = dict(dur=round(dur, 3), finVoz=round(finvoz, 3), cierre=cierre, motor=usado, voz=v["id"], escenas=L); (b / "linea_tiempo.json").write_text(json.dumps(linea, ensure_ascii=False, indent=1)); audio.astype(np.float32).tofile(b / "voz.f32"); return linea
+    linea = dict(dur=round(dur, 3), finVoz=round(finvoz, 3), cierre=cierre, motor=usado, voz=v["id"], escenas=L); (b / "linea_tiempo.json").write_text(json.dumps(linea, ensure_ascii=False, indent=1), "utf-8"); audio.astype(np.float32).tofile(b / "voz.f32"); return linea
 
 if __name__ == "__main__" and "--probar" in sys.argv:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try: edge("Hola", {"id": "es-DO-EmilioNeural"}); print("  ✔ voces con acento (dominicano, mexicano, colombiano...)")
     except SinVoz as e:
         print(f"  ! voces con acento no disponibles en esta red ({str(e)[:110]})")

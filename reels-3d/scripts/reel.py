@@ -3,7 +3,7 @@
   preparar                          instala todo (una vez)
   config [clave=valor ...]          ver o guardar: canal, acento, genero, voz, motor, velocidad, frase_cierre, musica
   config --empaquetar SALIDA.zip    crea una copia de la skill con tu configuración adentro (para claude.ai); con --limpio, sin ella (para repartir)
-  voces                             acentos disponibles
+  voces [--muestra ID ARCHIVO.mp3]  acentos disponibles, o una muestra para oír uno
   nuevo CARPETA                     crea un proyecto (reel.json + escenas.js)
   validar CARPETA                   revisa guion, duración, efectos y fuentes
   voz CARPETA [--muda]              genera la voz y los tiempos por palabra
@@ -16,8 +16,10 @@
 import json, os, re, shutil, signal, subprocess, sys, zipfile
 if hasattr(signal, 'SIGPIPE'): signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 from pathlib import Path
-AQUI = Path(__file__).resolve().parent; SKILL = AQUI.parent; sys.path.insert(0, str(AQUI))
-HOGAR = Path(os.environ.get("REELS_HOME", Path.home() / ".reels-3d")); CFG = HOGAR / "config.json"
+AQUI = Path(__file__).resolve().parent; SKILL = AQUI.parent; HOGAR = Path(os.environ.get("REELS_HOME", Path.home() / ".reels-3d")); sys.path[:0] = [str(AQUI), str(HOGAR / "py")]
+os.environ.update(REELS_HOME=str(HOGAR), PATH=os.environ.get("PATH", "") + os.pathsep + str(HOGAR), PYTHONUTF8="1")
+for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)  # la consola de Windows no es UTF-8
+CFG = HOGAR / "config.json"
 BASE = {"canal": "", "acento": "neutro", "genero": "hombre", "voz": {"motor": "edge", "velocidad": 8, "tono": 0}, "frase_cierre": "Sígueme para más", "musica": "no", "subtitulos": {"tam": 62, "y": 330}}
 def morir(m): print("ERROR: " + str(m)); sys.exit(1)
 def lee(p):
@@ -133,16 +135,22 @@ def orden_render(p, reel, a):
 def orden_revisar(p, reel):
     m = p / "salida" / f"{slug(p, reel)}.mp4"
     if not m.exists(): morir("todavía no hay video; usa render")
-    o = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(m), "-vf", "scale=270:-2,blackdetect=d=0.4:pix_th=0.06,freezedetect=n=0.0008:d=2.5", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", o); dur = int(d[2]) * 60 + float(d[3]); sumario = o[o.rindex("Summary"):]; I = float(re.search(r"I:\s+(-?[\d.]+|-inf)", sumario)[1]); pk = float(re.search(r"Peak:\s+(-?[\d.]+|-inf)", sumario)[1]); L = lee(p / "build/linea_tiempo.json"); fallas = 0
+    o = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(m), "-vf", "scale=270:-2,blackdetect=d=0.4:pix_th=0.06,freezedetect=n=0.0008:d=2.5", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr; d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", o); dur = int(d[2]) * 60 + float(d[3]); sumario = o[o.rindex("Summary"):]; I = float(re.search(r"I:\s+(-?[\d.]+|-inf)", sumario)[1]); pk = float(re.search(r"Peak:\s+(-?[\d.]+|-inf)", sumario)[1]); L = lee(p / "build/linea_tiempo.json"); fallas = 0
     def r(ok, t): nonlocal fallas; fallas += not ok; print(("  ✔ " if ok else "  ✘ ") + t)
     r("1080x1920" in o, "tamaño 1080×1920"); r(" 30 fps" in o, "30 cuadros por segundo"); r(45 <= dur <= 65, f"duración {dur:.1f} s (meta 45-65)"); r(-15.5 <= I <= -12.5, f"volumen {I} LUFS (meta -14)"); r(pk <= -0.5, f"pico {pk} dB"); r(L["motor"] != "muda", f"voz: {L['motor']}")
     neg = [x for x in re.findall(r"black_start:([\d.]+)", o) if float(x) < L["finVoz"]]; r(not neg, "sin cuadros negros" if not neg else f"cuadros negros en {neg}"); q = [x for x in re.findall(r"freeze_start: ([\d.]+)", o) if float(x) < L["finVoz"] - 1]; r(not q, "nada congelado" if not q else f"imagen quieta más de 2.5 s en: {', '.join(q)} s"); r(bool(reel.get("fuentes")), f"{len(reel.get('fuentes', []))} fuentes"); r(m.stat().st_size < 100e6, f"pesa {m.stat().st_size / 1e6:.1f} MB")
     n = 24; f = p / "build/revision.jpg"; subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(m), "-vf", f"fps={n}/{dur:.2f},scale=230:-2,tile=8x3:padding=4", "-frames:v", "1", "-q:v", "3", str(f)], check=True); print("  Lámina para mirar:", f); return fallas
 def main():
     a = sys.argv[1:]; o = a.pop(0) if a else ""
+    if o == "preparar" or not (HOGAR / "listo").exists():
+        if o != "preparar": print("Primera vez: instalando (2 a 5 min)...")
+        r = subprocess.run([sys.executable, str(AQUI / "preparar.py")]).returncode
+        if r or o == "preparar": sys.exit(r)
     if o == "config": return orden_config(a)
     if o == "voces":
-        from voz import ACENTOS
+        from voz import ACENTOS, muestra
+        if "--json" in a: return print(json.dumps({k: [h, m] for k, (h, m, _) in ACENTOS.items()}, ensure_ascii=False))
+        if "--muestra" in a: i = a.index("--muestra"); return muestra(*a[i + 1:i + 3])
         return print("\n".join(f"  {k:<15} hombre: {h:<22} mujer: {m}" for k, (h, m, _) in ACENTOS.items()))
     if o == "nuevo":
         if not a: morir("di el nombre de la carpeta")
