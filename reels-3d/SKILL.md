@@ -61,7 +61,7 @@ reel.sh voz <carpeta>         # imprime en qué segundo cae cada palabra
 
 Si `voz` avisa que usó la voz de respaldo, la red no deja llegar al servicio de acentos. Díselo a la persona **antes** de renderizar, con el arreglo de `referencias/problemas.md`, y deja que elija: activarlo o seguir con la voz de respaldo.
 
-Si te dio fotos o clips, cópialos a `<carpeta>/medios/` con nombres sencillos (`abuelo.jpg`). Pon la carpeta donde la persona pueda ver los archivos, nunca dentro de la skill. Una escena de `reel.json`:
+Si te dio fotos o clips, cópialos a `<carpeta>/medios/` con nombres sencillos (`abuelo.jpg`) y corre `reel.sh medios <carpeta>`: da el tamaño y la duración de cada uno, y una vista que puedes abrir como imagen (de un clip, 12 cuadros con sus segundos). Pon la carpeta donde la persona pueda ver los archivos, nunca dentro de la skill. Una escena de `reel.json`:
 
 ```json
 { "id": "instinto", "texto": "Cuando algo le pasa rápido, se le prende el instinto de presa.",

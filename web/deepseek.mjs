@@ -19,13 +19,13 @@ const HERRAMIENTAS = [
   { name: 'escribir_archivo', description: 'Crea o reemplaza un archivo completo. Solo reel.json y escenas.js.', input_schema: obj({ ruta: 'reel.json o escenas.js', contenido: 'Contenido completo del archivo' }) },
   { name: 'editar_archivo', description: 'Cambia un fragmento de un archivo sin reescribirlo. El fragmento debe aparecer exactamente una vez.', input_schema: obj({ ruta: 'reel.json o escenas.js', buscar: 'Texto exacto que está en el archivo', reemplazar: 'Texto nuevo' }) },
 ];
-const imagen = (f) => ({ type: 'image', source: { type: 'base64', media_type: /png$/i.test(f) ? 'image/png' : 'image/jpeg', data: fs.readFileSync(f).toString('base64') } });
+const imagen = (f) => ({ type: 'image', source: { type: 'base64', media_type: /png$/i.test(f) ? 'image/png' : /webp$/i.test(f) ? 'image/webp' : 'image/jpeg', data: fs.readFileSync(f).toString('base64') } });
 export function usar(carpeta, nombre, e) {
   const base = fs.realpathSync(carpeta), f = path.resolve(base, String(e.ruta || '')), rel = path.relative(base, f);
   if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) throw new Error('Esa ruta está fuera de la carpeta del video.');
   if (nombre === 'leer_archivo') {
     if (!fs.existsSync(f)) throw new Error(`No existe ${rel}`); const real = path.relative(base, fs.realpathSync(f)); if (real.startsWith('..') || path.isAbsolute(real)) throw new Error('Esa ruta está fuera de la carpeta del video.');
-    if (fs.statSync(f).isDirectory()) return fs.readdirSync(f).join('\n'); return /\.(jpe?g|png)$/i.test(f) ? [imagen(f)] : fs.readFileSync(f, 'utf8');
+    if (fs.statSync(f).isDirectory()) return fs.readdirSync(f).join('\n'); return /\.(jpe?g|png|webp)$/i.test(f) ? [imagen(f)] : fs.readFileSync(f, 'utf8');
   }
   if (!['reel.json', 'escenas.js'].includes(rel)) throw new Error('Solo puedes escribir reel.json y escenas.js.');
   if (nombre === 'escribir_archivo') { fs.writeFileSync(f, String(e.contenido ?? '')); return 'Guardado.'; }

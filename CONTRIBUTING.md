@@ -1,6 +1,6 @@
 # Cómo colaborar
 
-Gracias por querer mejorar reels-3d. Ayudan mucho los modelos 3D nuevos, los ejemplos, las correcciones de acento y los reportes de errores.
+Gracias por querer mejorar reels-3d. Ayudan mucho los modelos 3D y dibujos 2D nuevos, los ejemplos, las correcciones de acento y los reportes de errores.
 
 ## Reportar un problema
 

@@ -5,6 +5,7 @@
   config --empaquetar SALIDA.zip    crea una copia de la skill con tu configuración adentro (para claude.ai); con --limpio, sin ella (para repartir)
   voces [--muestra ID ARCHIVO.mp3]  acentos disponibles, o una muestra para oír uno
   nuevo CARPETA [--estilo 2d]       crea un proyecto (reel.json + escenas.js); sin --estilo usa el de tu configuración
+  medios CARPETA                    lista las fotos y clips de medios/ y hace una vista de cada uno para mirarla
   validar CARPETA                   revisa guion, duración, efectos y fuentes
   voz CARPETA [--muda]              genera la voz y los tiempos por palabra
   hoja CARPETA [--por-escena N]     storyboard: una lámina con cuadros de todas las escenas
@@ -113,6 +114,16 @@ def orden_voz(p, reel, a=()):
     if not x <= L["dur"] <= y: print(f"  ! dura {L['dur']:.0f} s; la meta es {x} a {y}")
     return L
 def medios(p): d = p / "medios"; return sorted(f.name for f in d.iterdir() if f.suffix.lower() in FOTO + CLIP) if d.is_dir() else []
+def orden_medios(p):
+    d = p / "build/vistas"; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+    if not medios(p): return print("La carpeta medios/ está vacía")
+    for n in medios(p):
+        f, s = p / "medios" / n, d / f"{n}.jpg"; clip = f.suffix.lower() in CLIP; o = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f)], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+        t = re.search(r"Duration: (\d+):(\d+):([\d.]+)", o); dur = int(t[1]) * 3600 + int(t[2]) * 60 + float(t[3]) if clip and t else 0; tam = re.search(r"Video:.*?(\d{2,5})x(\d{2,5})", o); paso = max(min(dur, 60) / 12, .1)
+        vf = f"fps=1/{paso:.3f}:round=up,scale=300:-2,tile=4x3:padding=6" if clip else "scale='min(1000,iw)':-2"
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", *(["-t", "60"] if clip else []), "-i", str(f), "-vf", vf, "-frames:v", "1", "-q:v", "4", str(s)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode or not s.exists(): morir(f"no pude abrir medios/{n}: el archivo está dañado o tiene un formato raro")
+        print(f"  {n}  {tam[1] + 'x' + tam[2] if tam else ''}  " + (f"clip de {dur:.1f} s (la vista tiene un cuadro cada {paso:.1f} s, de izquierda a derecha)" if clip else "foto") + f"  vista: {s}")
 def preparar_clips(p, L):
     """Pasa cada clip de medios/ a imágenes sueltas (30 por segundo, sin sonido), para dibujarlo exacto en cualquier cuadro"""
     import hashlib
@@ -187,6 +198,9 @@ def main():
         if est not in ESTILOS: morir("estilo es 3d o 2d")
         if (p / "reel.json").exists(): morir(f"{p} ya existe")
         shutil.copytree(SKILL / ("plantilla2d" if est == "2d" else "plantilla"), p, dirs_exist_ok=True); return print(f"Proyecto {est.upper()} en {p.resolve()}: edita reel.json y escenas.js")
+    if o == "medios":
+        if not a: morir("falta la carpeta del proyecto")
+        return orden_medios(Path(a[0]).resolve())
     if o not in ("validar", "voz", "hoja", "cuadro", "render", "revisar", "todo"): print(__doc__); sys.exit(0 if o in ("", "-h", "--help", "ayuda") else 1)
     p, reel = proyecto(a); a = a[1:]
     if o == "validar": validar(p, reel)

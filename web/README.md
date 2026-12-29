@@ -12,6 +12,12 @@ Necesita Node.js y Python. Si te falta alguno en Windows, `Iniciar.bat` te ofrec
 
 Deja abierta la ventana negra mientras la uses. Para cerrar la web, ciérrala.
 
+## Elegir cómo sale
+
+- **3D o 2D**: el 2D trae muñecos tipo sticker, uniformes, cifras y mapas. Sirve mejor para historias y deportes.
+- **Tus fotos y clips** (solo en 2D): agrégalos antes de escribir el guion o al aprobarlo. Hasta 20 por video; fotos de 30 MB y clips de 300 MB, de los que se usan los primeros 60 segundos, sin sonido. También puedes agregar uno al final y pedir dónde ponerlo.
+- **Corto o largo**: de 45 a 65 segundos, o hasta 2 minutos y medio. El largo tarda más y gasta más de tu plan o de tu saldo.
+
 ## Los tres motores
 
 | Motor | Cómo se conecta | Qué gasta |
@@ -28,7 +34,7 @@ Si te falta Claude Code o Codex, la página lo instala con un botón y abre una 
 
 - La página solo responde en tu computadora. Nadie de tu red ni de internet puede abrirla.
 - La clave de DeepSeek se guarda en `.reels-3d/web.json`, en tu carpeta de usuario, sin cifrar. No la compartas ni subas ese archivo.
-- El modelo recibe tu idea y el guion, y trabaja sobre la carpeta del video. La voz se genera con el servicio en línea de Microsoft Edge.
+- El modelo recibe tu idea, el guion y, si agregas fotos o clips, una imagen de cada uno, y trabaja sobre la carpeta del video. La voz se genera con el servicio en línea de Microsoft Edge.
 - Usa cada motor con tu propia cuenta. No publiques esta web en internet para que otros usen la tuya: las reglas de Anthropic no lo permiten.
 
 ## Dónde queda todo
